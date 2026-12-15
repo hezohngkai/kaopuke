@@ -1,1 +1,685 @@
-<!DOCTYPE html><html lang="zh-CN"><head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1"> <meta name="description" content="GAME VAULT 游戏宝藏导航，汇集全球游戏平台、单机游戏、游戏资讯、模组、工具、模拟器及游戏开发资源。"> <title>GAME VAULT - 游戏宝藏导航 - kaopuke.com</title> <style> :root{ --bg:#0b1020;--sidebar:#0d1629;--panel:#111a2e; --card:#141f35;--hover:#1b2a46;--text:#e7edf8; --muted:#8998b2;--primary:#8291ff;--border:rgba(255,255,255,.075); } *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text); font-family:Arial,"Microsoft YaHei",sans-serif} a{text-decoration:none;color:inherit} button,input{font:inherit} .layout{display:flex;min-height:100vh} .sidebar{ width:230px;background:var(--sidebar);border-right:1px solid var(--border); position:fixed;top:0;bottom:0;left:0;overflow-y:auto; padding:23px 14px;z-index:20;transition:.25s } .logo{font-size:22px;font-weight:bold;padding:5px 10px 25px} .logo span{color:var(--primary)} .logo small{display:block;font-size:10px;color:var(--muted); letter-spacing:3px;margin-top:6px} .nav-title{font-size:11px;color:#667692;padding:15px 12px 8px} .nav-item{ display:flex;align-items:center;gap:10px;padding:10px 12px; border-radius:9px;color:#aab7cd;font-size:13px; cursor:pointer;margin-bottom:3px;transition:.2s } .nav-item:hover,.nav-item.active{background:#202d49;color:white} .nav-item.active{border-left:3px solid var(--primary)} .nav-item .ico{width:20px;text-align:center} .nav-item .num{margin-left:auto;font-size:10px;color:#71809c} .main{margin-left:230px;width:calc(100% - 230px);padding:27px 38px 55px} .topbar{display:flex;align-items:center;justify-content:space-between;gap:15px} .top-label{font-size:13px;color:var(--muted)} .top-right{font-size:11px;color:var(--muted);letter-spacing:1px} .mobile-menu{display:none;background:none;border:0;color:white;font-size:23px} .hero{ margin-top:29px;padding:38px 35px;border-radius:18px; background:linear-gradient(120deg,#192b51,#20234a 55%,#25204b); border:1px solid rgba(139,151,255,.17); position:relative;overflow:hidden } .hero:after{ content:"GAME";position:absolute;right:25px;top:0; font-size:125px;font-weight:900;color:rgba(255,255,255,.035); letter-spacing:-8px } .hero h1{font-size:34px;margin:0 0 12px;position:relative;z-index:1} .hero h1 span{color:#a2adff} .hero p{color:#b3bfd5;font-size:13px;line-height:1.9;margin:0 0 22px} .search-wrap{max-width:680px;position:relative;z-index:2} .search{ width:100%;height:51px;padding:0 18px 0 45px; border:1px solid rgba(255,255,255,.13);border-radius:10px; background:rgba(8,15,32,.65);color:white;outline:none } .search:focus{border-color:var(--primary)} .search-icon{position:absolute;left:16px;top:14px;color:#9ca9c5;font-size:19px} .stats{display:flex;gap:35px;margin-top:23px} .stat strong{font-size:21px;display:block} .stat span{font-size:11px;color:#9ba8c2} .toolbar{display:flex;justify-content:space-between;align-items:center;margin:30px 0 17px} .section-title{font-size:19px;font-weight:bold} .result-count{font-size:12px;color:var(--muted)} .quick-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:23px} .tag{ border:1px solid var(--border);background:#111a2d;color:#aab7cc; border-radius:20px;padding:7px 14px;font-size:12px;cursor:pointer } .tag:hover,.tag.active{background:#29375e;color:white;border-color:#6478ed} .category-section{margin-bottom:32px;scroll-margin-top:20px} .category-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px} .category-head h2{font-size:17px;margin:0} .category-head span{font-size:11px;color:var(--muted)} .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px} .card{ background:var(--card);border:1px solid var(--border); border-radius:12px;padding:16px;min-width:0;transition:.2s } .card:hover{transform:translateY(-3px);background:var(--hover);border-color:#5266a5} .card-top{display:flex;align-items:center;gap:11px;margin-bottom:11px} .avatar{ width:39px;height:39px;border-radius:10px;display:flex; align-items:center;justify-content:center;font-size:20px; background:#263858;flex-shrink:0 } .card-info{min-width:0} .card-name{font-size:14px;font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .card-type{font-size:10px;color:var(--muted);margin-top:5px} .card-desc{ color:#9eacc3;font-size:12px;line-height:1.65; min-height:39px;margin-bottom:12px } .card-bottom{display:flex;justify-content:space-between;align-items:center} .visit{font-size:11px;color:#9eacff} .visit:hover{color:white} .favorite{background:none;border:0;color:#6d7b94;font-size:19px;cursor:pointer;padding:0 3px} .favorite.on{color:#ffc45d} .empty{text-align:center;padding:60px 20px;color:var(--muted);display:none} footer{border-top:1px solid var(--border);padding-top:23px; color:#687994;font-size:11px;text-align:center;line-height:2} @media(max-width:1250px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}} @media(max-width:950px){ .cards{grid-template-columns:repeat(2,minmax(0,1fr))} .main{padding:22px} } @media(max-width:760px){ .sidebar{transform:translateX(-100%)} .sidebar.open{transform:translateX(0)} .main{margin-left:0;width:100%;padding:17px} .mobile-menu{display:inline-block} .hero{padding:28px 21px} .hero h1{font-size:27px} .hero:after{font-size:90px;right:5px;top:15px} .top-right{display:none} } @media(max-width:480px){ .cards{grid-template-columns:1fr} .stats{gap:22px} .stat strong{font-size:18px} } </style></head><body><div class="layout"> <aside class="sidebar" id="sidebar"> <div class="logo">✦ GAME <span>VAULT</span> <small>GLOBAL GAME DIRECTORY</small> </div> <div class="nav-title">游戏导航</div> <div class="nav-item active" data-category="全部资源"><span class="ico">⌂</span>全部资源</div> <div class="nav-item" data-category="游戏平台"><span class="ico">🎮</span>游戏平台</div> <div class="nav-item" data-category="单机游戏"><span class="ico">🕹️</span>单机游戏下载</div> <div class="nav-item" data-category="资讯数据"><span class="ico">📊</span>资讯与数据</div> <div class="nav-item" data-category="游戏直播"><span class="ico">📺</span>游戏直播</div> <div class="nav-item" data-category="KEY销售"><span class="ico">🔑</span>游戏 KEY 销售</div> <div class="nav-item" data-category="交易充值"><span class="ico">💰</span>交易与充值</div> <div class="nav-item" data-category="游戏模组"><span class="ico">🧩</span>游戏模组 MOD</div> <div class="nav-item" data-category="对战平台"><span class="ico">⚔️</span>对战平台</div> <div class="nav-item" data-category="游戏官网"><span class="ico">🌐</span>游戏官网</div> <div class="nav-item" data-category="网页游戏"><span class="ico">🎯</span>网页游戏</div> <div class="nav-item" data-category="云游戏"><span class="ico">☁️</span>云游戏</div> <div class="nav-item" data-category="主机商店"><span class="ico">🎲</span>主机商店</div> <div class="nav-item" data-category="模拟技术"><span class="ico">🖥️</span>模拟器与技术</div> <div class="nav-item" data-category="游戏工具"><span class="ico">🛠️</span>游戏工具</div> <div class="nav-item" data-category="开发者"><span class="ico">👨‍💻</span>游戏开发者</div> <div class="nav-item" data-category="运行库"><span class="ico">📦</span>运行库下载</div> <div class="nav-item" data-category="驱动导航"><span class="ico">⚙️</span>驱动导航</div> <div class="nav-item" data-category="VR/AR游戏"><span class="ico">🥽</span>VR / AR 游戏</div> <div class="nav-item" data-category="游戏加速器"><span class="ico">🚀</span>游戏加速器</div> <div class="nav-title">个人中心</div> <div class="nav-item" data-category="我的收藏"><span class="ico">⭐</span>我的收藏</div> </aside> <main class="main"> <div class="topbar"> <div class="top-left"> <button class="mobile-menu" id="menuBtn">☰</button> <nav class="site-nav"> <a href="/" class="site-nav-item"> <span>🤖</span> AI </a> <a href="/game.html" class="site-nav-item active"> <span>🎮</span> 游戏 </a> </nav> </div> <div class="top-right">GAME VAULT · GLOBAL DIRECTORY</div> </div> <section class="hero"> <h1>探索 <span>游戏世界</span></h1> <p>汇集全球优质游戏平台、单机游戏、游戏资讯、模组工具与开发资源。<br> 从 PC 到主机，从经典模拟器到最新游戏工具，一站式发现你的游戏宝藏。</p> <div class="search-wrap"> <span class="search-icon">⌕</span> <input class="search" id="search" placeholder="搜索游戏、平台、工具或关键词..." autocomplete="off"> </div> <div class="stats"> <div class="stat"><strong id="totalCount">0</strong><span>精选资源</span></div> <div class="stat"><strong>全球</strong><span>资源范围</span></div> <div class="stat"><strong>GAME</strong><span>玩家导航</span></div> </div> </section> <div class="toolbar"> <div class="section-title" id="pageTitle">精选游戏资源</div> <div class="result-count" id="resultCount"></div> </div> <div class="quick-tags"> <button class="tag active" data-filter="全部资源">全部</button> <button class="tag" data-filter="游戏平台">游戏平台</button> <button class="tag" data-filter="单机游戏">单机游戏</button> <button class="tag" data-filter="资讯数据">资讯数据</button> <button class="tag" data-filter="游戏模组">游戏模组</button> <button class="tag" data-filter="游戏工具">游戏工具</button> <button class="tag" data-filter="模拟技术">模拟器</button> <button class="tag" data-filter="游戏加速器">游戏加速器</button> </div> <div id="content"></div> <div class="empty" id="empty">没有找到相关资源，试试其他关键词。</div> <footer> GAME VAULT · GLOBAL GAME DIRECTORY<br> 游戏宝藏导航 · 发现好游戏，探索游戏世界<br> 本站仅提供游戏资源导航，所有网站及商标归其各自所有者。 </footer> </main></div><script> const resources = [ /* 游戏平台 */ ["游戏平台","Steam","🎮","国际游戏平台","全球知名 PC 游戏平台。","https://store.steampowered.com"], ["游戏平台","Epic Games","🎁","游戏商店","游戏商城，定期推出免费游戏活动。","https://store.epicgames.com"], ["游戏平台","itch.io","🕹️","独立游戏","独立游戏创作者与玩家社区。","https://itch.io"], ["游戏平台","DLsite","🎀","数字游戏商店","日本数字游戏及创作内容平台。","https://www.dlsite.com"], ["游戏平台","蒸汽平台","🎮","Steam 国服","Steam 中国官方游戏平台。","https://store.steamchina.com"], ["游戏平台","Microsoft Store","🪟","微软商店","Windows 应用与 PC 游戏商店。","https://apps.microsoft.com"], ["游戏平台","完美游戏平台","🎯","游戏平台","完美世界旗下游戏平台。","https://pgp.wanmei.com"], ["游戏平台","方块游戏平台","🧊","游戏平台","方块游戏官方平台。","https://app.cubejoy.com"], ["游戏平台","WeGame","🐧","腾讯游戏平台","腾讯 PC 游戏平台。","https://www.wegame.com.cn"], ["游戏平台","EA App","🟦","EA 游戏平台","EA 游戏发行与管理客户端。","https://www.ea.com/ea-app"], ["游戏平台","Xbox PC","🟩","微软游戏平台","Xbox PC 游戏及订阅服务。","https://www.xbox.com"], ["游戏平台","Battle.net","❄️","暴雪游戏平台","暴雪及动视游戏平台。","https://download.battle.net"], ["游戏平台","GOG","🦅","正版游戏商店","主打 DRM-Free 的游戏商店。","https://www.gog.com"], ["游戏平台","Ubisoft Connect","🎯","育碧平台","育碧游戏启动、管理与服务。","https://ubisoftconnect.com"], ["游戏平台","DMM Games","🌸","日本游戏平台","日本游戏发行与运营平台。","https://games.dmm.com"], ["游戏平台","Indiegala","🎮","游戏商店","游戏捆绑包及数字游戏商店。","https://www.indiegala.com"], ["游戏平台","Amazon Games","📦","游戏发行","Amazon 游戏及 Prime Gaming 服务。","https://gaming.amazon.com"], ["游戏平台","Namco","🎮","游戏厂商","万代南梦宫官方网站。","https://www.bandainamcoent.com"], /* 单机游戏 */ ["单机游戏","Gamer520","📥","游戏下载","PC 单机游戏资源导航。","https://www.gamer520.com"], ["单机游戏","FlySheep 资源避难所","🐑","游戏下载","PC 单机游戏资源分享。","https://www.flysheep6.com"], ["单机游戏","520Switch","🎮","Switch 游戏","Switch 游戏资讯与资源网站。","https://www.520switch.com"], ["单机游戏","Byrutor","🌍","海外游戏资源","海外 PC 游戏资源网站。","https://thebyrut.org"], ["单机游戏","游侠网","🗡️","游戏下载","单机游戏、攻略与补丁资源。","https://down.ali213.net"], ["单机游戏","3DM 游戏网","🎮","游戏下载","游戏资讯、攻略及单机资源。","https://dl.3dmgame.com"], ["单机游戏","GBT 游戏空间","📦","游戏资源","单机游戏资源分享。","https://gbtgame.ysepan.com"], ["单机游戏","FitGirl Repacks","🌐","海外游戏资源","海外游戏压缩资源站。","https://fitgirl-repacks.site"], ["单机游戏","游民星空","📰","游戏门户","游戏新闻、攻略及下载资源。","https://down.gamersky.com"], ["单机游戏","Oceans of Games","🌊","海外游戏资源","海外 PC 游戏资源网站。","https://oceansofgamess.com"], ["单机游戏","游戏星辰","⭐","Switch 游戏","Switch 游戏相关资源。","https://www.2023game.com"], /* 资讯数据 */ ["资讯数据","CnGal","📚","Galgame 数据库","中文 Galgame 资料与信息。","https://www.cngal.org"], ["资讯数据","小黑盒","⬛","玩家社区","游戏社区、资讯、工具与数据。","https://www.xiaoheihe.cn"], ["资讯数据","VNDB","📖","视觉小说数据库","全球视觉小说数据库。","https://vndb.org"], ["资讯数据","SteamDB","📊","Steam 数据","Steam 游戏数据、价格及历史信息。","https://steamdb.info"], ["资讯数据","游研社","🎮","游戏媒体","游戏文化、资讯与深度内容。","https://www.yystv.cn"], ["资讯数据","GamerPower","🎁","免费游戏","游戏免费领取与福利信息。","https://www.gamerpower.com"], ["资讯数据","机核网","🎧","游戏文化","游戏文化、播客与玩家社区。","https://www.gcores.com"], ["资讯数据","AppleGamingWiki","🍎","兼容性资料","Apple 设备游戏兼容性数据库。","https://www.applegamingwiki.com"], ["资讯数据","HowLongToBeat","⏱️","游戏时长","查询游戏通关所需时间。","https://howlongtobeat.com"], ["资讯数据","其乐 Keylol","💬","玩家社区","游戏资讯、促销、评测与交流。","https://keylol.com"], ["资讯数据","NGA 玩家社区","🗨️","玩家论坛","国内游戏玩家交流社区。","https://ngabbs.com"], ["资讯数据","IGDB","🗂️","游戏数据库","Twitch 旗下游戏数据库。","https://www.igdb.com"], ["资讯数据","ProtonDB","🐧","兼容性查询","查询 Steam 游戏在 Linux 下的兼容性。","https://www.protondb.com"], ["资讯数据","Metacritic","⭐","游戏评分","游戏、电影与媒体综合评分。","https://www.metacritic.com"], ["资讯数据","OP.GG","📈","电竞数据","多款竞技游戏数据与战绩查询。","https://op.gg"], ["资讯数据","IGN","📰","游戏媒体","国际游戏新闻、评测与攻略。","https://www.ign.com"], ["资讯数据","PCGamingWiki","🔧","游戏技术资料","游戏运行问题、优化和配置资料。","https://www.pcgamingwiki.com"], ["资讯数据","IsThereAnyDeal","💸","游戏比价","查询正版 PC 游戏折扣与价格。","https://isthereanydeal.com"], /* 游戏直播 */ ["游戏直播","抖音游戏直播","🎤","国内直播","抖音游戏直播频道。","https://live.douyin.com"], ["游戏直播","Twitch","🟣","海外直播","全球游戏直播与电竞社区。","https://www.twitch.tv"], ["游戏直播","哔哩哔哩直播","📺","国内直播","游戏直播与主播社区。","https://live.bilibili.com"], ["游戏直播","Bigo Live","🌐","海外直播","全球直播平台。","https://www.bigo.tv"], ["游戏直播","虎牙直播","🐯","国内直播","游戏赛事与主播直播平台。","https://www.huya.com"], ["游戏直播","快手直播","🎬","国内直播","快手游戏直播平台。","https://live.kuaishou.com"], ["游戏直播","网易 CC","🎮","游戏直播","网易游戏直播平台。","https://cc.163.com"], ["游戏直播","YY 直播","🎙️","直播平台","直播与游戏娱乐社区。","https://www.yy.com"], ["游戏直播","爱奇艺游戏","📺","游戏直播","爱奇艺游戏内容频道。","https://live.iqiyi.com"], /* KEY销售 */ ["KEY销售","SteamPY","💳","Steam 交易","Steam 游戏价格与交易市场。","https://steampy.com"], ["KEY销售","Humble Bundle","🎁","游戏捆绑包","游戏及软件数字商店。","https://www.humblebundle.com"], ["KEY销售","杉果游戏","🍊","正版 KEY","国内正版 PC 游戏销售平台。","https://www.sonkwo.cn"], ["KEY销售","CDKeys","🔑","数字 KEY","数字游戏激活码商店，注意地区限制。","https://www.cdkeys.com"], ["KEY销售","Green Man Gaming","🟢","正版 KEY","海外正版数字游戏商店。","https://www.greenmangaming.com"], ["KEY销售","G2A","🛒","游戏交易","第三方数字产品市场，购买前核实卖家。","https://www.g2a.com"], ["KEY销售","Kinguin","🔑","游戏交易","第三方游戏激活码市场。","https://www.kinguin.net"], ["KEY销售","Fanatical","🎮","正版游戏","数字游戏与游戏捆绑包商店。","https://www.fanatical.com"], /* 交易充值 */ ["交易充值","网易藏宝阁","💎","游戏交易","网易游戏官方交易平台。","https://cbg.163.com"], ["交易充值","交易猫","🐱","账号交易","手游账号及游戏交易平台。","https://www.jiaoyimao.com"], ["交易充值","租号玩","🎮","账号租赁","游戏账号租赁服务。","https://www.zuhaowan.com"], ["交易充值","DD373","💰","游戏交易","游戏账号、装备及虚拟商品交易。","https://www.dd373.com"], ["交易充值","5173","🛒","游戏交易","网络游戏账号及装备交易。","https://www.5173.com"], ["交易充值","淘宝游戏","🛍️","游戏服务","淘宝游戏相关商品与服务。","https://game.taobao.com"], ["交易充值","OffGamers","🌍","海外充值","海外数字商品与游戏充值。","https://www.offgamers.com"], ["交易充值","PLATI","🌐","数字商品","国际数字商品交易市场。","https://plati.market"], ["交易充值","IGXE","🔫","饰品交易","游戏饰品交易平台。","https://www.igxe.cn"], ["交易充值","网易 BUFF","🎒","饰品交易","CS2、DOTA2 等游戏饰品交易。","https://buff.163.com"], ["交易充值","G2G","🌍","海外交易","海外游戏数字商品市场。","https://www.g2g.com"], ["交易充值","淘手游","📱","手游交易","手机游戏账号交易平台。","https://www.taoshouyou.com"], ["交易充值","G买卖","💰","账号交易","网络游戏账号交易服务。","https://www.gmmsj.com"], ["交易充值","悠悠有品","🎒","饰品租赁","CS 饰品租赁与交易。","https://www.youpin898.com"], ["交易充值","腾讯道聚城","🛍️","游戏道具","腾讯游戏道具商城。","https://daoju.qq.com"], /* 游戏模组 */ ["游戏模组","CurseForge","🧩","MOD 社区","Minecraft 等游戏模组与插件。","https://www.curseforge.com"], ["游戏模组","Steam Workshop","🔧","创意工坊","Steam 游戏模组、地图与创作内容。","https://steamcommunity.com/workshop/"], ["游戏模组","苦力怕论坛","🟩","我的世界","Minecraft 中文模组与资源社区。","https://klpbbs.com"], ["游戏模组","Nexus Mods","🌌","MOD 下载","全球知名游戏 MOD 下载社区。","https://www.nexusmods.com"], ["游戏模组","ModDB","🧩","MOD 数据库","游戏模组、独立游戏与开发项目。","https://www.moddb.com"], /* 对战平台 */ ["对战平台","完美竞技平台","⚔️","电竞对战","竞技游戏匹配与赛事平台。","https://pvp.wanmei.com"], ["对战平台","5E 对战平台","🎯","CS 对战","CS2 竞技对战与赛事服务。","https://arena.5eplay.com"], ["对战平台","B5 对战平台","🛡️","CS 对战","CS2 玩家竞技平台。","https://www.b5csgo.plus"], ["对战平台","FACEIT","🌍","国际竞技","国际电竞赛事与竞技平台。","https://www.faceit.com"], /* 游戏官网 */ ["游戏官网","原神","🌸","开放世界","原神官方网站。","https://ys.mihoyo.com"], ["游戏官网","崩坏：星穹铁道","🚄","角色扮演","崩坏：星穹铁道官方网站。","https://sr.mihoyo.com"], ["游戏官网","崩坏3","⚔️","动作游戏","崩坏3官方网站。","https://bh3.mihoyo.com"], ["游戏官网","英雄联盟","🏆","MOBA","英雄联盟官方网站。","https://www.leagueoflegends.com"], ["游戏官网","无畏契约","🎯","FPS","VALORANT 官方网站。","https://playvalorant.com"], ["游戏官网","DOTA 2","🛡️","MOBA","DOTA 2 官方网站。","https://www.dota2.com"], ["游戏官网","逆水寒","🌊","武侠 MMORPG","网易逆水寒官方网站。","https://n.163.com"], ["游戏官网","QQ 游戏大厅","🎲","休闲游戏","腾讯 QQ 游戏大厅。","https://qqgame.qq.com"], ["游戏官网","osu!","🥁","音乐节奏","音乐节奏游戏官方网站。","https://osu.ppy.sh"], ["游戏官网","SOUND VOLTEX","🎵","音乐游戏","KONAMI 音乐游戏官方网站。","https://p.eagate.573.jp"], /* 网页游戏 */ ["网页游戏","老游戏在线玩","🕹️","怀旧游戏","浏览器在线游玩经典游戏。","https://zaixianwan.app"], ["网页游戏","小霸王其乐无穷","🎮","红白机","在线体验经典红白机游戏。","https://www.yikm.net"], ["网页游戏","Poki","🟡","在线小游戏","海量浏览器小游戏。","https://poki.com"], ["网页游戏","CrazyGames","🎯","在线小游戏","国外在线小游戏平台。","https://www.crazygames.com"], ["网页游戏","4399","🎮","在线游戏","国内经典小游戏平台。","https://www.4399.com"], ["网页游戏","Armor Games","🛡️","在线游戏","海外经典网页游戏社区。","https://armorgames.com"], ["网页游戏","快玩游戏","🎲","小游戏","网页游戏及休闲游戏。","https://www.kuaiwan.com"], ["网页游戏","7K7K","🎯","小游戏","国内网页小游戏平台。","https://www.7k7k.com"], ["网页游戏","2144 游戏","🎮","小游戏","网页游戏与休闲娱乐。","https://www.2144.cn"], ["网页游戏","在线围棋 OGS","⚫","棋类游戏","在线围棋对战平台。","https://online-go.com"], ["网页游戏","GeoFS","✈️","飞行模拟","浏览器在线飞行模拟器。","https://www.geo-fs.com"], ["网页游戏","DOS Games","💾","怀旧游戏","在线体验经典 DOS 游戏。","https://dos.zczc.cz"], /* 云游戏 */ ["云游戏","腾讯 START","☁️","云游戏平台","腾讯云游戏服务。","https://start.qq.com"], ["云游戏","网易云游戏","🎮","云游戏平台","网易云游戏服务。","https://cg.163.com"], ["云游戏","畅玩空间","🕹️","云游戏平台","经典游戏与云游戏体验。","https://www.wo1wan.com"], ["云游戏","Xbox Cloud Gaming","🟩","微软云游戏","Xbox 云游戏服务，地区可用性因地而异。","https://www.xbox.com/play"], ["云游戏","天翼云游戏","☁️","云游戏平台","中国电信云游戏服务。","https://c.play.cn"], ["云游戏","随乐游","🎮","云游戏平台","云游戏与游戏体验平台。","https://www.suileyoo.com"], ["云游戏","Amazon Luna","🌙","海外云游戏","Amazon 云游戏平台，存在地区限制。","https://luna.amazon.com"], ["云游戏","GeForce NOW","🟢","云游戏平台","NVIDIA 云游戏服务。","https://www.nvidia.com/geforce-now/"], /* 主机商店 */ ["主机商店","Nintendo","🔴","任天堂","Switch 游戏与主机官方网站。","https://www.nintendo.com"], ["主机商店","PlayStation Store","🔵","索尼主机","PlayStation 游戏商店。","https://store.playstation.com"], ["主机商店","Xbox Store","🟢","微软主机","Xbox 游戏商店。","https://www.xbox.com/games/store"], ["主机商店","Steam Deck","🎮","掌机","Steam Deck 官方信息。","https://www.steamdeck.com"], /* 模拟技术 */ ["模拟技术","RetroArch","🕹️","多平台模拟","多系统模拟器前端。","https://www.retroarch.com"], ["模拟技术","Ryujinx","🎮","Switch 模拟","Switch 模拟器项目资料。","https://ryujinx.org"], ["模拟技术","Yuzu","🟩","Switch 模拟","历史项目资料及社区信息。","https://yuzu-emu.org"], ["模拟技术","RPCS3","🎮","PS3 模拟","开源 PlayStation 3 模拟器。","https://rpcs3.net"], ["模拟技术","Vita3K","🎮","PS Vita 模拟","PS Vita 模拟器项目。","https://vita3k.org"], ["模拟技术","melonDS","🎲","NDS 模拟","Nintendo DS 模拟器。","https://melonds.kuribo64.net"], ["模拟技术","Citra","🎮","3DS 模拟","Nintendo 3DS 模拟器项目资料。","https://citra-emu.org"], ["模拟技术","DeSmuME","🎲","NDS 模拟","Nintendo DS 模拟器。","https://desmume.org"], ["模拟技术","Dolphin","🐬","Wii / GameCube","Wii 与 GameCube 模拟器。","https://dolphin-emu.org"], ["模拟技术","DOSBox","💾","DOS 模拟","经典 DOS 环境模拟器。","https://www.dosbox.com"], ["模拟技术","QEMU","🖥️","虚拟化","开源机器模拟与虚拟化工具。","https://www.qemu.org"], ["模拟技术","VirtualBox","📦","虚拟机","跨平台虚拟机软件。","https://www.virtualbox.org"], ["模拟技术","ScummVM","🎭","经典游戏模拟","经典冒险游戏运行环境。","https://www.scummvm.org"], ["模拟技术","TeknoParrot","🕹️","街机模拟","街机游戏模拟运行项目。","https://teknogods.github.io"], /* 游戏工具 */ ["游戏工具","风灵月影","🌙","游戏修改器","单机游戏修改器官方网站。","https://flingtrainer.com"], ["游戏工具","一修大师","🛠️","游戏修改器","单机游戏修改器与辅助工具。","https://www.lmaoyx.com"], ["游戏工具","小幸修改器","🔧","游戏修改器","单机游戏修改工具。","https://www.xiaoxingjie.com"], ["游戏工具","WeMod","🎮","游戏修改器","PC 单机游戏修改工具。","https://www.wemod.com"], ["游戏工具","Playnite","📚","游戏库管理","开源游戏库管理工具。","https://playnite.link"], ["游戏工具","Watt Toolkit","⚡","网络工具","Steam 等服务网络辅助工具。","https://steampp.net"], ["游戏工具","UsbEAm Hosts Editor","🌐","网络工具","网络连接辅助工具。","https://www.dogfight360.com"], ["游戏工具","MSI Afterburner","📈","显卡监控","显卡监控、超频与性能显示。","https://www.msi.com/Landing/afterburner"], ["游戏工具","手柄在线测试","🎮","硬件检测","在线检测手柄按键和摇杆。","https://hardwaretester.com/gamepad"], ["游戏工具","键盘在线测试","⌨️","硬件检测","在线检测键盘按键。","https://en.key-test.ru"], ["游戏工具","Low Specs Experience","⚙️","性能优化","低配置电脑游戏优化工具。","https://ragnos1997.com"], ["游戏工具","GARbro","📦","资源解包","视觉小说资源解包工具。","https://github.com/morkt/GARbro"], ["游戏工具","Special K","🔧","游戏优化","PC 游戏优化与高级调整工具。","https://discourse.differentk.fyi"], ["游戏工具","AssetRipper","📦","资源提取","Unity 游戏资源提取工具。","https://github.com/AssetRipper/AssetRipper"], ["游戏工具","RPG Maker Decrypter","🧰","资源工具","RPG Maker 资源分析工具。","https://github.com"], /* 开发者 */ ["开发者","Unity","🎮","游戏引擎","跨平台 2D / 3D 游戏开发引擎。","https://unity.com"], ["开发者","Unreal Engine","💎","游戏引擎","虚幻引擎官方网站。","https://www.unrealengine.com"], ["开发者","Godot","🤖","开源引擎","开源 2D / 3D 游戏引擎。","https://godotengine.org"], ["开发者","Cocos","🍊","游戏引擎","跨平台游戏开发引擎。","https://www.cocos.com"], ["开发者","Construct 3","🧩","可视化开发","可视化游戏开发工具。","https://www.construct.net"], ["开发者","CUDA Toolkit","🟢","GPU 开发","NVIDIA GPU 开发工具包。","https://developer.nvidia.com/cuda-toolkit"], ["开发者","NVIDIA Nsight","🟩","性能分析","NVIDIA 图形与 GPU 开发工具。","https://developer.nvidia.com/nsight"], ["开发者","Vulkan SDK","🔺","图形开发","Vulkan 图形 API 开发工具。","https://vulkan.lunarg.com"], ["开发者","x64dbg","🐞","调试工具","Windows 开源调试器。","https://x64dbg.com"], ["开发者","apitrace","📈","图形调试","图形 API 调用追踪工具。","https://github.com/apitrace/apitrace"], ["开发者","FNA","🎮","游戏框架","XNA 风格的开源游戏框架。","https://fna-xna.github.io"], /* 运行库 */ ["运行库",".NET Runtime","📦","运行环境","微软 .NET 运行时下载。","https://dotnet.microsoft.com/download"], ["运行库","Visual C++ Runtime","🧩","运行库","Microsoft Visual C++ 运行库。","https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist"], ["运行库","DirectX","🎮","图形运行库","微软 DirectX 相关组件。","https://www.microsoft.com/download"], ["运行库",".NET Framework","📦","运行环境","微软 .NET Framework 下载。","https://dotnet.microsoft.com/download/dotnet-framework"], ["运行库","PhysX","⚙️","物理运行库","NVIDIA PhysX 相关组件。","https://www.nvidia.com"], ["运行库","OpenAL","🔊","音频运行库","跨平台 3D 音频库。","https://www.openal.org"], ["运行库","XNA Framework","🎲","游戏运行库","Microsoft XNA 相关资料。","https://www.microsoft.com"], ["运行库","K-Lite Codec Pack","🎬","解码组件","Windows 多媒体解码组件。","https://codecguide.com"], /* 驱动导航 */ ["驱动导航","NVIDIA Drivers","🟢","显卡驱动","NVIDIA 显卡驱动下载。","https://www.nvidia.com/Download/index.aspx"], ["驱动导航","AMD Drivers","🔴","显卡驱动","AMD 显卡与芯片组驱动。","https://www.amd.com/support"], ["驱动导航","Intel Drivers","🔵","硬件驱动","Intel 显卡与芯片组驱动。","https://www.intel.com/content/www/us/en/download-center/home.html"], ["驱动导航","Alternative A2DP","🎧","蓝牙音频","Windows 蓝牙音频相关工具。","https://www.bluetoothgoodies.com"], ["驱动导航","ASIO4ALL","🔊","音频驱动","通用 ASIO 音频驱动。","https://asio4all.org"], ["驱动导航","Microsoft OpenGL / OpenCL","🖥️","图形组件","微软图形兼容组件资料。","https://apps.microsoft.com"], /* VR/AR */ ["VR/AR游戏","VR魔趣网","🥽","VR 游戏","VR 游戏与相关资源社区。","https://www.vrmoo.net"], ["VR/AR游戏","极客 VR","🕶️","VR 游戏","VR 游戏相关网站。","https://www.179vr.cn"], ["VR/AR游戏","VR 游戏网","🥽","VR 游戏","VR 游戏资源与内容。","https://vr.lxybaike.com"], ["VR/AR游戏","Steam VR","🌐","VR 平台","Steam VR 游戏与应用。","https://store.steampowered.com/vr/"], ["VR/AR游戏","PlayStation VR","🔵","主机 VR","PlayStation VR 游戏与产品信息。","https://www.playstation.com"], /* 加速器 */ ["游戏加速器","AK 游戏加速器","🚀","网络加速","游戏网络加速服务。","https://www.akspeedy.com"], ["游戏加速器","网易 UU 加速器","⚡","网络加速","PC、主机及手游网络加速。","https://uu.163.com"], ["游戏加速器","雷神加速器","⚡","网络加速","游戏网络加速服务。","https://www.leigod.com"], ["游戏加速器","小黑盒加速器","⬛","网络加速","支持 PC、主机与手机游戏加速。","https://acc.xiaoheihe.cn"], ["游戏加速器","迅游加速器","🚀","网络加速","游戏网络优化与加速服务。","https://www.xunyou.com"] ]; const categoryIcons={ "游戏平台":"🎮","单机游戏":"🕹️","资讯数据":"📊","游戏直播":"📺", "KEY销售":"🔑","交易充值":"💰","游戏模组":"🧩","对战平台":"⚔️", "游戏官网":"🌐","网页游戏":"🎯","云游戏":"☁️","主机商店":"🎲", "模拟技术":"🖥️","游戏工具":"🛠️","开发者":"👨‍💻", "运行库":"📦","驱动导航":"⚙️","VR/AR游戏":"🥽","游戏加速器":"🚀" }; const categories=Object.keys(categoryIcons); let currentCategory="全部资源"; let keyword=""; let favorites=JSON.parse(localStorage.getItem("gameVaultFavorites")||"[]"); const content=document.getElementById("content"); const empty=document.getElementById("empty"); function render(){ const data=resources.filter(x=>{ const categoryOK=currentCategory==="全部资源"|| (currentCategory==="我的收藏"?favorites.includes(x[1]):x[0]===currentCategory); const text=x.join(" ").toLowerCase(); return categoryOK&&text.includes(keyword.toLowerCase()); }); document.getElementById("totalCount").textContent=resources.length; document.getElementById("resultCount").textContent="找到 "+data.length+" 个资源"; document.getElementById("pageTitle").textContent= currentCategory==="全部资源"?"精选游戏资源":currentCategory; content.innerHTML=""; empty.style.display=data.length?"none":"block"; const groups=currentCategory==="全部资源"||currentCategory==="我的收藏" ?categories.filter(c=>data.some(x=>x[0]===c)) :[currentCategory]; groups.forEach(category=>{ const items=data.filter(x=>x[0]===category); if(!items.length)return; const section=document.createElement("section"); section.className="category-section"; const head=document.createElement("div"); head.className="category-head"; const title=document.createElement("h2"); title.textContent=(categoryIcons[category]||"✦")+" "+category; const count=document.createElement("span"); count.textContent=items.length+" 个资源"; head.append(title,count); const cards=document.createElement("div"); cards.className="cards"; items.forEach(item=>{ const card=document.createElement("article"); card.className="card"; const top=document.createElement("div"); top.className="card-top"; const avatar=document.createElement("div"); avatar.className="avatar"; avatar.textContent=item[2]; const info=document.createElement("div"); info.className="card-info"; const name=document.createElement("div"); name.className="card-name"; name.textContent=item[1]; const type=document.createElement("div"); type.className="card-type"; type.textContent=item[3]; info.append(name,type); top.append(avatar,info); const desc=document.createElement("div"); desc.className="card-desc"; desc.textContent=item[4]; const bottom=document.createElement("div"); bottom.className="card-bottom"; const link=document.createElement("a"); link.className="visit"; link.href=item[5]; link.target="_blank"; link.rel="noopener noreferrer"; link.textContent="访问网站 ↗"; const fav=document.createElement("button"); fav.className="favorite"+(favorites.includes(item[1])?" on":""); fav.textContent=favorites.includes(item[1])?"★":"☆"; fav.title="收藏资源"; fav.onclick=()=>{ if(favorites.includes(item[1])){ favorites=favorites.filter(n=>n!==item[1]); }else{ favorites.push(item[1]); } localStorage.setItem("gameVaultFavorites",JSON.stringify(favorites)); render(); }; bottom.append(link,fav); card.append(top,desc,bottom); cards.append(card); }); section.append(head,cards); content.append(section); }); } function setCategory(category){ currentCategory=category; document.querySelectorAll(".nav-item").forEach(el=>{ el.classList.toggle("active",el.dataset.category===category); }); document.querySelectorAll(".tag").forEach(el=>{ el.classList.toggle("active",el.dataset.filter===category); }); render(); document.getElementById("sidebar").classList.remove("open"); } document.querySelectorAll(".nav-item").forEach(el=>{ el.addEventListener("click",()=>setCategory(el.dataset.category)); }); document.querySelectorAll(".tag").forEach(el=>{ el.addEventListener("click",()=>setCategory(el.dataset.filter)); }); document.getElementById("search").addEventListener("input",e=>{ keyword=e.target.value.trim(); render(); }); document.getElementById("menuBtn").addEventListener("click",()=>{ document.getElementById("sidebar").classList.toggle("open"); }); render();</script></body></html>
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="GAME VAULT 游戏宝藏导航，汇集全球游戏平台、单机游戏、游戏资讯、模组、工具、模拟器及游戏开发资源。">
+    <title>GAME VAULT - 游戏宝藏导航 - kaopuke.com</title>
+    <style>
+        :root{
+            --bg:#0b1020;--sidebar:#0d1629;--panel:#111a2e;
+            --card:#141f35;--hover:#1b2a46;--text:#e7edf8;
+            --muted:#8998b2;--primary:#8291ff;--border:rgba(255,255,255,.075);
+        }
+        *{box-sizing:border-box}
+        body{margin:0;background:var(--bg);color:var(--text);
+            font-family:Arial,"Microsoft YaHei",sans-serif}
+        a{text-decoration:none;color:inherit}
+        button,input{font:inherit}
+        .layout{display:flex;min-height:100vh}
+        .sidebar{
+            width:230px;background:var(--sidebar);border-right:1px solid var(--border);
+            position:fixed;top:0;bottom:0;left:0;overflow-y:auto;
+            padding:23px 14px;z-index:20;transition:.25s
+        }
+        .logo{font-size:22px;font-weight:bold;padding:5px 10px 25px}
+        .logo span{color:var(--primary)}
+        .logo small{display:block;font-size:10px;color:var(--muted);
+            letter-spacing:3px;margin-top:6px}
+        .nav-title{font-size:11px;color:#667692;padding:15px 12px 8px}
+        .nav-item{
+            display:flex;align-items:center;gap:10px;padding:10px 12px;
+            border-radius:9px;color:#aab7cd;font-size:13px;
+            cursor:pointer;margin-bottom:3px;transition:.2s
+        }
+        .nav-item:hover,.nav-item.active{background:#202d49;color:white}
+        .nav-item.active{border-left:3px solid var(--primary)}
+        .nav-item .ico{width:20px;text-align:center}
+        .nav-item .num{margin-left:auto;font-size:10px;color:#71809c}
+        .main{margin-left:230px;width:calc(100% - 230px);padding:27px 38px 55px}
+        .topbar{display:flex;align-items:center;justify-content:space-between;gap:15px}
+        .top-label{font-size:13px;color:var(--muted)}
+        .top-right{font-size:11px;color:var(--muted);letter-spacing:1px}
+        .mobile-menu{display:none;background:none;border:0;color:white;font-size:23px}
+        .hero{
+            margin-top:29px;padding:38px 35px;border-radius:18px;
+            background:linear-gradient(120deg,#192b51,#20234a 55%,#25204b);
+            border:1px solid rgba(139,151,255,.17);
+            position:relative;overflow:hidden
+        }
+        .hero:after{
+            content:"GAME";position:absolute;right:25px;top:0;
+            font-size:125px;font-weight:900;color:rgba(255,255,255,.035);
+            letter-spacing:-8px
+        }
+        .hero h1{font-size:34px;margin:0 0 12px;position:relative;z-index:1}
+        .hero h1 span{color:#a2adff}
+        .hero p{color:#b3bfd5;font-size:13px;line-height:1.9;margin:0 0 22px}
+        .search-wrap{max-width:680px;position:relative;z-index:2}
+        .search{
+            width:100%;height:51px;padding:0 18px 0 45px;
+            border:1px solid rgba(255,255,255,.13);border-radius:10px;
+            background:rgba(8,15,32,.65);color:white;outline:none
+        }
+        .search:focus{border-color:var(--primary)}
+        .search-icon{position:absolute;left:16px;top:14px;color:#9ca9c5;font-size:19px}
+        .stats{display:flex;gap:35px;margin-top:23px}
+        .stat strong{font-size:21px;display:block}
+        .stat span{font-size:11px;color:#9ba8c2}
+        .toolbar{display:flex;justify-content:space-between;align-items:center;margin:30px 0 17px}
+        .section-title{font-size:19px;font-weight:bold}
+        .result-count{font-size:12px;color:var(--muted)}
+        .quick-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:23px}
+        .tag{
+            border:1px solid var(--border);background:#111a2d;color:#aab7cc;
+            border-radius:20px;padding:7px 14px;font-size:12px;cursor:pointer
+        }
+        .tag:hover,.tag.active{background:#29375e;color:white;border-color:#6478ed}
+        .category-section{margin-bottom:32px;scroll-margin-top:20px}
+        .category-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+        .category-head h2{font-size:17px;margin:0}
+        .category-head span{font-size:11px;color:var(--muted)}
+        .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+        .card{
+            background:var(--card);border:1px solid var(--border);
+            border-radius:12px;padding:16px;min-width:0;transition:.2s
+        }
+        .card:hover{transform:translateY(-3px);background:var(--hover);border-color:#5266a5}
+        .card-top{display:flex;align-items:center;gap:11px;margin-bottom:11px}
+        .avatar{
+            width:39px;height:39px;border-radius:10px;display:flex;
+            align-items:center;justify-content:center;font-size:20px;
+            background:#263858;flex-shrink:0
+        }
+        .card-info{min-width:0}
+        .card-name{font-size:14px;font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .card-type{font-size:10px;color:var(--muted);margin-top:5px}
+        .card-desc{
+            color:#9eacc3;font-size:12px;line-height:1.65;
+            min-height:39px;margin-bottom:12px
+        }
+        .card-bottom{display:flex;justify-content:space-between;align-items:center}
+        .visit{font-size:11px;color:#9eacff}
+        .visit:hover{color:white}
+        .favorite{background:none;border:0;color:#6d7b94;font-size:19px;cursor:pointer;padding:0 3px}
+        .favorite.on{color:#ffc45d}
+        .empty{text-align:center;padding:60px 20px;color:var(--muted);display:none}
+        footer{border-top:1px solid var(--border);padding-top:23px;
+            color:#687994;font-size:11px;text-align:center;line-height:2}
+        @media(max-width:1250px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+        @media(max-width:950px){
+            .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+            .main{padding:22px}
+        }
+        @media(max-width:760px){
+            .sidebar{transform:translateX(-100%)}
+            .sidebar.open{transform:translateX(0)}
+            .main{margin-left:0;width:100%;padding:17px}
+            .mobile-menu{display:inline-block}
+            .hero{padding:28px 21px}
+            .hero h1{font-size:27px}
+            .hero:after{font-size:90px;right:5px;top:15px}
+            .top-right{display:none}
+        }
+        @media(max-width:480px){
+            .cards{grid-template-columns:1fr}
+            .stats{gap:22px}
+            .stat strong{font-size:18px}
+        }
+        /* 全站扩展导航 */
+        .topbar {
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:15px;
+            min-height:42px;
+        }
+
+        .top-left {
+            display:flex;
+            align-items:center;
+            gap:12px;
+            min-width:0;
+        }
+
+        .site-nav {
+            display:flex;
+            align-items:center;
+            gap:7px;
+            flex-wrap:wrap;
+        }
+
+        .site-nav-item {
+            display:inline-flex;
+            align-items:center;
+            gap:7px;
+            padding:9px 14px;
+            border-radius:8px;
+            font-size:13px;
+            color:#aab7cd;
+            border:1px solid transparent;
+            transition:.2s;
+            white-space:nowrap;
+        }
+
+        .site-nav-item:hover {
+            background:#1b2a46;
+            color:#fff;
+            border-color:var(--border);
+        }
+
+        .site-nav-item.active {
+            background:#29375e;
+            color:#fff;
+            border-color:rgba(130,145,255,.3);
+        }
+
+        .site-nav-item.active span {
+            filter:brightness(1.2);
+        }
+
+        @media(max-width:760px) {
+            .topbar {
+                align-items:flex-start;
+            }
+
+            .top-left {
+                align-items:flex-start;
+            }
+
+            .site-nav {
+                gap:5px;
+            }
+
+            .site-nav-item {
+                padding:8px 10px;
+                font-size:12px;
+            }
+        }
+
+        @media(max-width:480px) {
+            .topbar {
+                flex-wrap:wrap;
+            }
+
+            .site-nav {
+                flex-wrap:wrap;
+            }
+
+            .top-right {
+                display:none;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="layout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">✦ GAME <span>VAULT</span>
+            <small>GLOBAL GAME DIRECTORY</small>
+        </div>
+
+        <div class="nav-title">游戏导航</div>
+        <div class="nav-item active" data-category="全部资源"><span class="ico">⌂</span>全部资源</div>
+        <div class="nav-item" data-category="游戏平台"><span class="ico">🎮</span>游戏平台</div>
+        <div class="nav-item" data-category="单机游戏"><span class="ico">🕹️</span>单机游戏下载</div>
+        <div class="nav-item" data-category="资讯数据"><span class="ico">📊</span>资讯与数据</div>
+        <div class="nav-item" data-category="游戏直播"><span class="ico">📺</span>游戏直播</div>
+        <div class="nav-item" data-category="KEY销售"><span class="ico">🔑</span>游戏 KEY 销售</div>
+        <div class="nav-item" data-category="交易充值"><span class="ico">💰</span>交易与充值</div>
+        <div class="nav-item" data-category="游戏模组"><span class="ico">🧩</span>游戏模组 MOD</div>
+        <div class="nav-item" data-category="对战平台"><span class="ico">⚔️</span>对战平台</div>
+        <div class="nav-item" data-category="游戏官网"><span class="ico">🌐</span>游戏官网</div>
+        <div class="nav-item" data-category="网页游戏"><span class="ico">🎯</span>网页游戏</div>
+        <div class="nav-item" data-category="云游戏"><span class="ico">☁️</span>云游戏</div>
+        <div class="nav-item" data-category="主机商店"><span class="ico">🎲</span>主机商店</div>
+        <div class="nav-item" data-category="模拟技术"><span class="ico">🖥️</span>模拟器与技术</div>
+        <div class="nav-item" data-category="游戏工具"><span class="ico">🛠️</span>游戏工具</div>
+        <div class="nav-item" data-category="开发者"><span class="ico">👨‍💻</span>游戏开发者</div>
+        <div class="nav-item" data-category="运行库"><span class="ico">📦</span>运行库下载</div>
+        <div class="nav-item" data-category="驱动导航"><span class="ico">⚙️</span>驱动导航</div>
+        <div class="nav-item" data-category="VR/AR游戏"><span class="ico">🥽</span>VR / AR 游戏</div>
+        <div class="nav-item" data-category="游戏加速器"><span class="ico">🚀</span>游戏加速器</div>
+
+        <div class="nav-title">个人中心</div>
+        <div class="nav-item" data-category="我的收藏"><span class="ico">⭐</span>我的收藏</div>
+    </aside>
+
+    <main class="main">
+        <div class="topbar">
+            <div class="top-left">
+                <button class="mobile-menu" id="menuBtn">☰</button>
+                <nav class="site-nav">
+                    <a href="/" class="site-nav-item">
+                        <span>🤖</span> AI
+                    </a>
+                    <a href="/game.html" class="site-nav-item active">
+                        <span>🎮</span> 游戏
+                    </a>
+                </nav>
+            </div>
+
+            <div class="top-right">GAME VAULT · GLOBAL DIRECTORY</div>
+        </div>
+
+        <section class="hero">
+            <h1>探索 <span>游戏世界</span></h1>
+            <p>汇集全球优质游戏平台、单机游戏、游戏资讯、模组工具与开发资源。<br>
+                从 PC 到主机，从经典模拟器到最新游戏工具，一站式发现你的游戏宝藏。</p>
+            <div class="search-wrap">
+                <span class="search-icon">⌕</span>
+                <input class="search" id="search" placeholder="搜索游戏、平台、工具或关键词..." autocomplete="off">
+            </div>
+            <div class="stats">
+                <div class="stat"><strong id="totalCount">0</strong><span>精选资源</span></div>
+                <div class="stat"><strong>全球</strong><span>资源范围</span></div>
+                <div class="stat"><strong>GAME</strong><span>玩家导航</span></div>
+            </div>
+        </section>
+
+        <div class="toolbar">
+            <div class="section-title" id="pageTitle">精选游戏资源</div>
+            <div class="result-count" id="resultCount"></div>
+        </div>
+
+        <div class="quick-tags">
+            <button class="tag active" data-filter="全部资源">全部</button>
+            <button class="tag" data-filter="游戏平台">游戏平台</button>
+            <button class="tag" data-filter="单机游戏">单机游戏</button>
+            <button class="tag" data-filter="资讯数据">资讯数据</button>
+            <button class="tag" data-filter="游戏模组">游戏模组</button>
+            <button class="tag" data-filter="游戏工具">游戏工具</button>
+            <button class="tag" data-filter="模拟技术">模拟器</button>
+            <button class="tag" data-filter="游戏加速器">游戏加速器</button>
+        </div>
+
+        <div id="content"></div>
+        <div class="empty" id="empty">没有找到相关资源，试试其他关键词。</div>
+
+        <footer>
+            GAME VAULT · GLOBAL GAME DIRECTORY<br>
+            游戏宝藏导航 · 发现好游戏，探索游戏世界<br>
+            本站仅提供游戏资源导航，所有网站及商标归其各自所有者。
+        </footer>
+    </main>
+</div>
+
+<script>
+    const resources = [
+        /* 游戏平台 */
+        ["游戏平台","Steam","🎮","国际游戏平台","全球知名 PC 游戏平台。","https://store.steampowered.com"],
+        ["游戏平台","Epic Games","🎁","游戏商店","游戏商城，定期推出免费游戏活动。","https://store.epicgames.com"],
+        ["游戏平台","itch.io","🕹️","独立游戏","独立游戏创作者与玩家社区。","https://itch.io"],
+        ["游戏平台","DLsite","🎀","数字游戏商店","日本数字游戏及创作内容平台。","https://www.dlsite.com"],
+        ["游戏平台","蒸汽平台","🎮","Steam 国服","Steam 中国官方游戏平台。","https://store.steamchina.com"],
+        ["游戏平台","Microsoft Store","🪟","微软商店","Windows 应用与 PC 游戏商店。","https://apps.microsoft.com"],
+        ["游戏平台","完美游戏平台","🎯","游戏平台","完美世界旗下游戏平台。","https://pgp.wanmei.com"],
+        ["游戏平台","方块游戏平台","🧊","游戏平台","方块游戏官方平台。","https://app.cubejoy.com"],
+        ["游戏平台","WeGame","🐧","腾讯游戏平台","腾讯 PC 游戏平台。","https://www.wegame.com.cn"],
+        ["游戏平台","EA App","🟦","EA 游戏平台","EA 游戏发行与管理客户端。","https://www.ea.com/ea-app"],
+        ["游戏平台","Xbox PC","🟩","微软游戏平台","Xbox PC 游戏及订阅服务。","https://www.xbox.com"],
+        ["游戏平台","Battle.net","❄️","暴雪游戏平台","暴雪及动视游戏平台。","https://download.battle.net"],
+        ["游戏平台","GOG","🦅","正版游戏商店","主打 DRM-Free 的游戏商店。","https://www.gog.com"],
+        ["游戏平台","Ubisoft Connect","🎯","育碧平台","育碧游戏启动、管理与服务。","https://ubisoftconnect.com"],
+        ["游戏平台","DMM Games","🌸","日本游戏平台","日本游戏发行与运营平台。","https://games.dmm.com"],
+        ["游戏平台","Indiegala","🎮","游戏商店","游戏捆绑包及数字游戏商店。","https://www.indiegala.com"],
+        ["游戏平台","Amazon Games","📦","游戏发行","Amazon 游戏及 Prime Gaming 服务。","https://gaming.amazon.com"],
+        ["游戏平台","Namco","🎮","游戏厂商","万代南梦宫官方网站。","https://www.bandainamcoent.com"],
+
+        /* 单机游戏 */
+        ["单机游戏","Gamer520","📥","游戏下载","PC 单机游戏资源导航。","https://www.gamer520.com"],
+        ["单机游戏","FlySheep 资源避难所","🐑","游戏下载","PC 单机游戏资源分享。","https://www.flysheep6.com"],
+        ["单机游戏","520Switch","🎮","Switch 游戏","Switch 游戏资讯与资源网站。","https://www.520switch.com"],
+        ["单机游戏","Byrutor","🌍","海外游戏资源","海外 PC 游戏资源网站。","https://thebyrut.org"],
+        ["单机游戏","游侠网","🗡️","游戏下载","单机游戏、攻略与补丁资源。","https://down.ali213.net"],
+        ["单机游戏","3DM 游戏网","🎮","游戏下载","游戏资讯、攻略及单机资源。","https://dl.3dmgame.com"],
+        ["单机游戏","GBT 游戏空间","📦","游戏资源","单机游戏资源分享。","https://gbtgame.ysepan.com"],
+        ["单机游戏","FitGirl Repacks","🌐","海外游戏资源","海外游戏压缩资源站。","https://fitgirl-repacks.site"],
+        ["单机游戏","游民星空","📰","游戏门户","游戏新闻、攻略及下载资源。","https://down.gamersky.com"],
+        ["单机游戏","Oceans of Games","🌊","海外游戏资源","海外 PC 游戏资源网站。","https://oceansofgamess.com"],
+        ["单机游戏","游戏星辰","⭐","Switch 游戏","Switch 游戏相关资源。","https://www.2023game.com"],
+
+        /* 资讯数据 */
+        ["资讯数据","CnGal","📚","Galgame 数据库","中文 Galgame 资料与信息。","https://www.cngal.org"],
+        ["资讯数据","小黑盒","⬛","玩家社区","游戏社区、资讯、工具与数据。","https://www.xiaoheihe.cn"],
+        ["资讯数据","VNDB","📖","视觉小说数据库","全球视觉小说数据库。","https://vndb.org"],
+        ["资讯数据","SteamDB","📊","Steam 数据","Steam 游戏数据、价格及历史信息。","https://steamdb.info"],
+        ["资讯数据","游研社","🎮","游戏媒体","游戏文化、资讯与深度内容。","https://www.yystv.cn"],
+        ["资讯数据","GamerPower","🎁","免费游戏","游戏免费领取与福利信息。","https://www.gamerpower.com"],
+        ["资讯数据","机核网","🎧","游戏文化","游戏文化、播客与玩家社区。","https://www.gcores.com"],
+        ["资讯数据","AppleGamingWiki","🍎","兼容性资料","Apple 设备游戏兼容性数据库。","https://www.applegamingwiki.com"],
+        ["资讯数据","HowLongToBeat","⏱️","游戏时长","查询游戏通关所需时间。","https://howlongtobeat.com"],
+        ["资讯数据","其乐 Keylol","💬","玩家社区","游戏资讯、促销、评测与交流。","https://keylol.com"],
+        ["资讯数据","NGA 玩家社区","🗨️","玩家论坛","国内游戏玩家交流社区。","https://ngabbs.com"],
+        ["资讯数据","IGDB","🗂️","游戏数据库","Twitch 旗下游戏数据库。","https://www.igdb.com"],
+        ["资讯数据","ProtonDB","🐧","兼容性查询","查询 Steam 游戏在 Linux 下的兼容性。","https://www.protondb.com"],
+        ["资讯数据","Metacritic","⭐","游戏评分","游戏、电影与媒体综合评分。","https://www.metacritic.com"],
+        ["资讯数据","OP.GG","📈","电竞数据","多款竞技游戏数据与战绩查询。","https://op.gg"],
+        ["资讯数据","IGN","📰","游戏媒体","国际游戏新闻、评测与攻略。","https://www.ign.com"],
+        ["资讯数据","PCGamingWiki","🔧","游戏技术资料","游戏运行问题、优化和配置资料。","https://www.pcgamingwiki.com"],
+        ["资讯数据","IsThereAnyDeal","💸","游戏比价","查询正版 PC 游戏折扣与价格。","https://isthereanydeal.com"],
+
+        /* 游戏直播 */
+        ["游戏直播","抖音游戏直播","🎤","国内直播","抖音游戏直播频道。","https://live.douyin.com"],
+        ["游戏直播","Twitch","🟣","海外直播","全球游戏直播与电竞社区。","https://www.twitch.tv"],
+        ["游戏直播","哔哩哔哩直播","📺","国内直播","游戏直播与主播社区。","https://live.bilibili.com"],
+        ["游戏直播","Bigo Live","🌐","海外直播","全球直播平台。","https://www.bigo.tv"],
+        ["游戏直播","虎牙直播","🐯","国内直播","游戏赛事与主播直播平台。","https://www.huya.com"],
+        ["游戏直播","快手直播","🎬","国内直播","快手游戏直播平台。","https://live.kuaishou.com"],
+        ["游戏直播","网易 CC","🎮","游戏直播","网易游戏直播平台。","https://cc.163.com"],
+        ["游戏直播","YY 直播","🎙️","直播平台","直播与游戏娱乐社区。","https://www.yy.com"],
+        ["游戏直播","爱奇艺游戏","📺","游戏直播","爱奇艺游戏内容频道。","https://live.iqiyi.com"],
+
+        /* KEY销售 */
+        ["KEY销售","SteamPY","💳","Steam 交易","Steam 游戏价格与交易市场。","https://steampy.com"],
+        ["KEY销售","Humble Bundle","🎁","游戏捆绑包","游戏及软件数字商店。","https://www.humblebundle.com"],
+        ["KEY销售","杉果游戏","🍊","正版 KEY","国内正版 PC 游戏销售平台。","https://www.sonkwo.cn"],
+        ["KEY销售","CDKeys","🔑","数字 KEY","数字游戏激活码商店，注意地区限制。","https://www.cdkeys.com"],
+        ["KEY销售","Green Man Gaming","🟢","正版 KEY","海外正版数字游戏商店。","https://www.greenmangaming.com"],
+        ["KEY销售","G2A","🛒","游戏交易","第三方数字产品市场，购买前核实卖家。","https://www.g2a.com"],
+        ["KEY销售","Kinguin","🔑","游戏交易","第三方游戏激活码市场。","https://www.kinguin.net"],
+        ["KEY销售","Fanatical","🎮","正版游戏","数字游戏与游戏捆绑包商店。","https://www.fanatical.com"],
+
+        /* 交易充值 */
+        ["交易充值","网易藏宝阁","💎","游戏交易","网易游戏官方交易平台。","https://cbg.163.com"],
+        ["交易充值","交易猫","🐱","账号交易","手游账号及游戏交易平台。","https://www.jiaoyimao.com"],
+        ["交易充值","租号玩","🎮","账号租赁","游戏账号租赁服务。","https://www.zuhaowan.com"],
+        ["交易充值","DD373","💰","游戏交易","游戏账号、装备及虚拟商品交易。","https://www.dd373.com"],
+        ["交易充值","5173","🛒","游戏交易","网络游戏账号及装备交易。","https://www.5173.com"],
+        ["交易充值","淘宝游戏","🛍️","游戏服务","淘宝游戏相关商品与服务。","https://game.taobao.com"],
+        ["交易充值","OffGamers","🌍","海外充值","海外数字商品与游戏充值。","https://www.offgamers.com"],
+        ["交易充值","PLATI","🌐","数字商品","国际数字商品交易市场。","https://plati.market"],
+        ["交易充值","IGXE","🔫","饰品交易","游戏饰品交易平台。","https://www.igxe.cn"],
+        ["交易充值","网易 BUFF","🎒","饰品交易","CS2、DOTA2 等游戏饰品交易。","https://buff.163.com"],
+        ["交易充值","G2G","🌍","海外交易","海外游戏数字商品市场。","https://www.g2g.com"],
+        ["交易充值","淘手游","📱","手游交易","手机游戏账号交易平台。","https://www.taoshouyou.com"],
+        ["交易充值","G买卖","💰","账号交易","网络游戏账号交易服务。","https://www.gmmsj.com"],
+        ["交易充值","悠悠有品","🎒","饰品租赁","CS 饰品租赁与交易。","https://www.youpin898.com"],
+        ["交易充值","腾讯道聚城","🛍️","游戏道具","腾讯游戏道具商城。","https://daoju.qq.com"],
+
+        /* 游戏模组 */
+        ["游戏模组","CurseForge","🧩","MOD 社区","Minecraft 等游戏模组与插件。","https://www.curseforge.com"],
+        ["游戏模组","Steam Workshop","🔧","创意工坊","Steam 游戏模组、地图与创作内容。","https://steamcommunity.com/workshop/"],
+        ["游戏模组","苦力怕论坛","🟩","我的世界","Minecraft 中文模组与资源社区。","https://klpbbs.com"],
+        ["游戏模组","Nexus Mods","🌌","MOD 下载","全球知名游戏 MOD 下载社区。","https://www.nexusmods.com"],
+        ["游戏模组","ModDB","🧩","MOD 数据库","游戏模组、独立游戏与开发项目。","https://www.moddb.com"],
+
+        /* 对战平台 */
+        ["对战平台","完美竞技平台","⚔️","电竞对战","竞技游戏匹配与赛事平台。","https://pvp.wanmei.com"],
+        ["对战平台","5E 对战平台","🎯","CS 对战","CS2 竞技对战与赛事服务。","https://arena.5eplay.com"],
+        ["对战平台","B5 对战平台","🛡️","CS 对战","CS2 玩家竞技平台。","https://www.b5csgo.plus"],
+        ["对战平台","FACEIT","🌍","国际竞技","国际电竞赛事与竞技平台。","https://www.faceit.com"],
+
+        /* 游戏官网 */
+        ["游戏官网","原神","🌸","开放世界","原神官方网站。","https://ys.mihoyo.com"],
+        ["游戏官网","崩坏：星穹铁道","🚄","角色扮演","崩坏：星穹铁道官方网站。","https://sr.mihoyo.com"],
+        ["游戏官网","崩坏3","⚔️","动作游戏","崩坏3官方网站。","https://bh3.mihoyo.com"],
+        ["游戏官网","英雄联盟","🏆","MOBA","英雄联盟官方网站。","https://www.leagueoflegends.com"],
+        ["游戏官网","无畏契约","🎯","FPS","VALORANT 官方网站。","https://playvalorant.com"],
+        ["游戏官网","DOTA 2","🛡️","MOBA","DOTA 2 官方网站。","https://www.dota2.com"],
+        ["游戏官网","逆水寒","🌊","武侠 MMORPG","网易逆水寒官方网站。","https://n.163.com"],
+        ["游戏官网","QQ 游戏大厅","🎲","休闲游戏","腾讯 QQ 游戏大厅。","https://qqgame.qq.com"],
+        ["游戏官网","osu!","🥁","音乐节奏","音乐节奏游戏官方网站。","https://osu.ppy.sh"],
+        ["游戏官网","SOUND VOLTEX","🎵","音乐游戏","KONAMI 音乐游戏官方网站。","https://p.eagate.573.jp"],
+
+        /* 网页游戏 */
+        ["网页游戏","老游戏在线玩","🕹️","怀旧游戏","浏览器在线游玩经典游戏。","https://zaixianwan.app"],
+        ["网页游戏","小霸王其乐无穷","🎮","红白机","在线体验经典红白机游戏。","https://www.yikm.net"],
+        ["网页游戏","Poki","🟡","在线小游戏","海量浏览器小游戏。","https://poki.com"],
+        ["网页游戏","CrazyGames","🎯","在线小游戏","国外在线小游戏平台。","https://www.crazygames.com"],
+        ["网页游戏","4399","🎮","在线游戏","国内经典小游戏平台。","https://www.4399.com"],
+        ["网页游戏","Armor Games","🛡️","在线游戏","海外经典网页游戏社区。","https://armorgames.com"],
+        ["网页游戏","快玩游戏","🎲","小游戏","网页游戏及休闲游戏。","https://www.kuaiwan.com"],
+        ["网页游戏","7K7K","🎯","小游戏","国内网页小游戏平台。","https://www.7k7k.com"],
+        ["网页游戏","2144 游戏","🎮","小游戏","网页游戏与休闲娱乐。","https://www.2144.cn"],
+        ["网页游戏","在线围棋 OGS","⚫","棋类游戏","在线围棋对战平台。","https://online-go.com"],
+        ["网页游戏","GeoFS","✈️","飞行模拟","浏览器在线飞行模拟器。","https://www.geo-fs.com"],
+        ["网页游戏","DOS Games","💾","怀旧游戏","在线体验经典 DOS 游戏。","https://dos.zczc.cz"],
+
+        /* 云游戏 */
+        ["云游戏","腾讯 START","☁️","云游戏平台","腾讯云游戏服务。","https://start.qq.com"],
+        ["云游戏","网易云游戏","🎮","云游戏平台","网易云游戏服务。","https://cg.163.com"],
+        ["云游戏","畅玩空间","🕹️","云游戏平台","经典游戏与云游戏体验。","https://www.wo1wan.com"],
+        ["云游戏","Xbox Cloud Gaming","🟩","微软云游戏","Xbox 云游戏服务，地区可用性因地而异。","https://www.xbox.com/play"],
+        ["云游戏","天翼云游戏","☁️","云游戏平台","中国电信云游戏服务。","https://c.play.cn"],
+        ["云游戏","随乐游","🎮","云游戏平台","云游戏与游戏体验平台。","https://www.suileyoo.com"],
+        ["云游戏","Amazon Luna","🌙","海外云游戏","Amazon 云游戏平台，存在地区限制。","https://luna.amazon.com"],
+        ["云游戏","GeForce NOW","🟢","云游戏平台","NVIDIA 云游戏服务。","https://www.nvidia.com/geforce-now/"],
+
+        /* 主机商店 */
+        ["主机商店","Nintendo","🔴","任天堂","Switch 游戏与主机官方网站。","https://www.nintendo.com"],
+        ["主机商店","PlayStation Store","🔵","索尼主机","PlayStation 游戏商店。","https://store.playstation.com"],
+        ["主机商店","Xbox Store","🟢","微软主机","Xbox 游戏商店。","https://www.xbox.com/games/store"],
+        ["主机商店","Steam Deck","🎮","掌机","Steam Deck 官方信息。","https://www.steamdeck.com"],
+
+        /* 模拟技术 */
+        ["模拟技术","RetroArch","🕹️","多平台模拟","多系统模拟器前端。","https://www.retroarch.com"],
+        ["模拟技术","Ryujinx","🎮","Switch 模拟","Switch 模拟器项目资料。","https://ryujinx.org"],
+        ["模拟技术","Yuzu","🟩","Switch 模拟","历史项目资料及社区信息。","https://yuzu-emu.org"],
+        ["模拟技术","RPCS3","🎮","PS3 模拟","开源 PlayStation 3 模拟器。","https://rpcs3.net"],
+        ["模拟技术","Vita3K","🎮","PS Vita 模拟","PS Vita 模拟器项目。","https://vita3k.org"],
+        ["模拟技术","melonDS","🎲","NDS 模拟","Nintendo DS 模拟器。","https://melonds.kuribo64.net"],
+        ["模拟技术","Citra","🎮","3DS 模拟","Nintendo 3DS 模拟器项目资料。","https://citra-emu.org"],
+        ["模拟技术","DeSmuME","🎲","NDS 模拟","Nintendo DS 模拟器。","https://desmume.org"],
+        ["模拟技术","Dolphin","🐬","Wii / GameCube","Wii 与 GameCube 模拟器。","https://dolphin-emu.org"],
+        ["模拟技术","DOSBox","💾","DOS 模拟","经典 DOS 环境模拟器。","https://www.dosbox.com"],
+        ["模拟技术","QEMU","🖥️","虚拟化","开源机器模拟与虚拟化工具。","https://www.qemu.org"],
+        ["模拟技术","VirtualBox","📦","虚拟机","跨平台虚拟机软件。","https://www.virtualbox.org"],
+        ["模拟技术","ScummVM","🎭","经典游戏模拟","经典冒险游戏运行环境。","https://www.scummvm.org"],
+        ["模拟技术","TeknoParrot","🕹️","街机模拟","街机游戏模拟运行项目。","https://teknogods.github.io"],
+
+        /* 游戏工具 */
+        ["游戏工具","风灵月影","🌙","游戏修改器","单机游戏修改器官方网站。","https://flingtrainer.com"],
+        ["游戏工具","一修大师","🛠️","游戏修改器","单机游戏修改器与辅助工具。","https://www.lmaoyx.com"],
+        ["游戏工具","小幸修改器","🔧","游戏修改器","单机游戏修改工具。","https://www.xiaoxingjie.com"],
+        ["游戏工具","WeMod","🎮","游戏修改器","PC 单机游戏修改工具。","https://www.wemod.com"],
+        ["游戏工具","Playnite","📚","游戏库管理","开源游戏库管理工具。","https://playnite.link"],
+        ["游戏工具","Watt Toolkit","⚡","网络工具","Steam 等服务网络辅助工具。","https://steampp.net"],
+        ["游戏工具","UsbEAm Hosts Editor","🌐","网络工具","网络连接辅助工具。","https://www.dogfight360.com"],
+        ["游戏工具","MSI Afterburner","📈","显卡监控","显卡监控、超频与性能显示。","https://www.msi.com/Landing/afterburner"],
+        ["游戏工具","手柄在线测试","🎮","硬件检测","在线检测手柄按键和摇杆。","https://hardwaretester.com/gamepad"],
+        ["游戏工具","键盘在线测试","⌨️","硬件检测","在线检测键盘按键。","https://en.key-test.ru"],
+        ["游戏工具","Low Specs Experience","⚙️","性能优化","低配置电脑游戏优化工具。","https://ragnos1997.com"],
+        ["游戏工具","GARbro","📦","资源解包","视觉小说资源解包工具。","https://github.com/morkt/GARbro"],
+        ["游戏工具","Special K","🔧","游戏优化","PC 游戏优化与高级调整工具。","https://discourse.differentk.fyi"],
+        ["游戏工具","AssetRipper","📦","资源提取","Unity 游戏资源提取工具。","https://github.com/AssetRipper/AssetRipper"],
+        ["游戏工具","RPG Maker Decrypter","🧰","资源工具","RPG Maker 资源分析工具。","https://github.com"],
+
+        /* 开发者 */
+        ["开发者","Unity","🎮","游戏引擎","跨平台 2D / 3D 游戏开发引擎。","https://unity.com"],
+        ["开发者","Unreal Engine","💎","游戏引擎","虚幻引擎官方网站。","https://www.unrealengine.com"],
+        ["开发者","Godot","🤖","开源引擎","开源 2D / 3D 游戏引擎。","https://godotengine.org"],
+        ["开发者","Cocos","🍊","游戏引擎","跨平台游戏开发引擎。","https://www.cocos.com"],
+        ["开发者","Construct 3","🧩","可视化开发","可视化游戏开发工具。","https://www.construct.net"],
+        ["开发者","CUDA Toolkit","🟢","GPU 开发","NVIDIA GPU 开发工具包。","https://developer.nvidia.com/cuda-toolkit"],
+        ["开发者","NVIDIA Nsight","🟩","性能分析","NVIDIA 图形与 GPU 开发工具。","https://developer.nvidia.com/nsight"],
+        ["开发者","Vulkan SDK","🔺","图形开发","Vulkan 图形 API 开发工具。","https://vulkan.lunarg.com"],
+        ["开发者","x64dbg","🐞","调试工具","Windows 开源调试器。","https://x64dbg.com"],
+        ["开发者","apitrace","📈","图形调试","图形 API 调用追踪工具。","https://github.com/apitrace/apitrace"],
+        ["开发者","FNA","🎮","游戏框架","XNA 风格的开源游戏框架。","https://fna-xna.github.io"],
+
+        /* 运行库 */
+        ["运行库",".NET Runtime","📦","运行环境","微软 .NET 运行时下载。","https://dotnet.microsoft.com/download"],
+        ["运行库","Visual C++ Runtime","🧩","运行库","Microsoft Visual C++ 运行库。","https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist"],
+        ["运行库","DirectX","🎮","图形运行库","微软 DirectX 相关组件。","https://www.microsoft.com/download"],
+        ["运行库",".NET Framework","📦","运行环境","微软 .NET Framework 下载。","https://dotnet.microsoft.com/download/dotnet-framework"],
+        ["运行库","PhysX","⚙️","物理运行库","NVIDIA PhysX 相关组件。","https://www.nvidia.com"],
+        ["运行库","OpenAL","🔊","音频运行库","跨平台 3D 音频库。","https://www.openal.org"],
+        ["运行库","XNA Framework","🎲","游戏运行库","Microsoft XNA 相关资料。","https://www.microsoft.com"],
+        ["运行库","K-Lite Codec Pack","🎬","解码组件","Windows 多媒体解码组件。","https://codecguide.com"],
+
+        /* 驱动导航 */
+        ["驱动导航","NVIDIA Drivers","🟢","显卡驱动","NVIDIA 显卡驱动下载。","https://www.nvidia.com/Download/index.aspx"],
+        ["驱动导航","AMD Drivers","🔴","显卡驱动","AMD 显卡与芯片组驱动。","https://www.amd.com/support"],
+        ["驱动导航","Intel Drivers","🔵","硬件驱动","Intel 显卡与芯片组驱动。","https://www.intel.com/content/www/us/en/download-center/home.html"],
+        ["驱动导航","Alternative A2DP","🎧","蓝牙音频","Windows 蓝牙音频相关工具。","https://www.bluetoothgoodies.com"],
+        ["驱动导航","ASIO4ALL","🔊","音频驱动","通用 ASIO 音频驱动。","https://asio4all.org"],
+        ["驱动导航","Microsoft OpenGL / OpenCL","🖥️","图形组件","微软图形兼容组件资料。","https://apps.microsoft.com"],
+
+        /* VR/AR */
+        ["VR/AR游戏","VR魔趣网","🥽","VR 游戏","VR 游戏与相关资源社区。","https://www.vrmoo.net"],
+        ["VR/AR游戏","极客 VR","🕶️","VR 游戏","VR 游戏相关网站。","https://www.179vr.cn"],
+        ["VR/AR游戏","VR 游戏网","🥽","VR 游戏","VR 游戏资源与内容。","https://vr.lxybaike.com"],
+        ["VR/AR游戏","Steam VR","🌐","VR 平台","Steam VR 游戏与应用。","https://store.steampowered.com/vr/"],
+        ["VR/AR游戏","PlayStation VR","🔵","主机 VR","PlayStation VR 游戏与产品信息。","https://www.playstation.com"],
+
+        /* 加速器 */
+        ["游戏加速器","AK 游戏加速器","🚀","网络加速","游戏网络加速服务。","https://www.akspeedy.com"],
+        ["游戏加速器","网易 UU 加速器","⚡","网络加速","PC、主机及手游网络加速。","https://uu.163.com"],
+        ["游戏加速器","雷神加速器","⚡","网络加速","游戏网络加速服务。","https://www.leigod.com"],
+        ["游戏加速器","小黑盒加速器","⬛","网络加速","支持 PC、主机与手机游戏加速。","https://acc.xiaoheihe.cn"],
+        ["游戏加速器","迅游加速器","🚀","网络加速","游戏网络优化与加速服务。","https://www.xunyou.com"]
+    ];
+
+    const categoryIcons={
+        "游戏平台":"🎮","单机游戏":"🕹️","资讯数据":"📊","游戏直播":"📺",
+        "KEY销售":"🔑","交易充值":"💰","游戏模组":"🧩","对战平台":"⚔️",
+        "游戏官网":"🌐","网页游戏":"🎯","云游戏":"☁️","主机商店":"🎲",
+        "模拟技术":"🖥️","游戏工具":"🛠️","开发者":"👨‍💻",
+        "运行库":"📦","驱动导航":"⚙️","VR/AR游戏":"🥽","游戏加速器":"🚀"
+    };
+
+    const categories=Object.keys(categoryIcons);
+    let currentCategory="全部资源";
+    let keyword="";
+    let favorites=JSON.parse(localStorage.getItem("gameVaultFavorites")||"[]");
+
+    const content=document.getElementById("content");
+    const empty=document.getElementById("empty");
+
+    function render(){
+        const data=resources.filter(x=>{
+            const categoryOK=currentCategory==="全部资源"||
+                (currentCategory==="我的收藏"?favorites.includes(x[1]):x[0]===currentCategory);
+            const text=x.join(" ").toLowerCase();
+            return categoryOK&&text.includes(keyword.toLowerCase());
+        });
+
+        document.getElementById("totalCount").textContent=resources.length;
+        document.getElementById("resultCount").textContent="找到 "+data.length+" 个资源";
+        document.getElementById("pageTitle").textContent=
+            currentCategory==="全部资源"?"精选游戏资源":currentCategory;
+
+        content.innerHTML="";
+        empty.style.display=data.length?"none":"block";
+
+        const groups=currentCategory==="全部资源"||currentCategory==="我的收藏"
+            ?categories.filter(c=>data.some(x=>x[0]===c))
+            :[currentCategory];
+
+        groups.forEach(category=>{
+            const items=data.filter(x=>x[0]===category);
+            if(!items.length)return;
+
+            const section=document.createElement("section");
+            section.className="category-section";
+
+            const head=document.createElement("div");
+            head.className="category-head";
+            const title=document.createElement("h2");
+            title.textContent=(categoryIcons[category]||"✦")+" "+category;
+            const count=document.createElement("span");
+            count.textContent=items.length+" 个资源";
+            head.append(title,count);
+
+            const cards=document.createElement("div");
+            cards.className="cards";
+
+            items.forEach(item=>{
+                const card=document.createElement("article");
+                card.className="card";
+
+                const top=document.createElement("div");
+                top.className="card-top";
+
+                const avatar=document.createElement("div");
+                avatar.className="avatar";
+                avatar.textContent=item[2];
+
+                const info=document.createElement("div");
+                info.className="card-info";
+
+                const name=document.createElement("div");
+                name.className="card-name";
+                name.textContent=item[1];
+
+                const type=document.createElement("div");
+                type.className="card-type";
+                type.textContent=item[3];
+
+                info.append(name,type);
+                top.append(avatar,info);
+
+                const desc=document.createElement("div");
+                desc.className="card-desc";
+                desc.textContent=item[4];
+
+                const bottom=document.createElement("div");
+                bottom.className="card-bottom";
+
+                const link=document.createElement("a");
+                link.className="visit";
+                link.href=item[5];
+                link.target="_blank";
+                link.rel="noopener noreferrer";
+                link.textContent="访问网站 ↗";
+
+                const fav=document.createElement("button");
+                fav.className="favorite"+(favorites.includes(item[1])?" on":"");
+                fav.textContent=favorites.includes(item[1])?"★":"☆";
+                fav.title="收藏资源";
+
+                fav.onclick=()=>{
+                    if(favorites.includes(item[1])){
+                        favorites=favorites.filter(n=>n!==item[1]);
+                    }else{
+                        favorites.push(item[1]);
+                    }
+                    localStorage.setItem("gameVaultFavorites",JSON.stringify(favorites));
+                    render();
+                };
+
+                bottom.append(link,fav);
+                card.append(top,desc,bottom);
+                cards.append(card);
+            });
+
+            section.append(head,cards);
+            content.append(section);
+        });
+    }
+
+    function setCategory(category){
+        currentCategory=category;
+
+        document.querySelectorAll(".nav-item").forEach(el=>{
+            el.classList.toggle("active",el.dataset.category===category);
+        });
+        document.querySelectorAll(".tag").forEach(el=>{
+            el.classList.toggle("active",el.dataset.filter===category);
+        });
+
+        render();
+        document.getElementById("sidebar").classList.remove("open");
+    }
+
+    document.querySelectorAll(".nav-item").forEach(el=>{
+        el.addEventListener("click",()=>setCategory(el.dataset.category));
+    });
+    document.querySelectorAll(".tag").forEach(el=>{
+        el.addEventListener("click",()=>setCategory(el.dataset.filter));
+    });
+    document.getElementById("search").addEventListener("input",e=>{
+        keyword=e.target.value.trim();
+        render();
+    });
+    document.getElementById("menuBtn").addEventListener("click",()=>{
+        document.getElementById("sidebar").classList.toggle("open");
+    });
+
+    render();
+</script>
+</body>
+</html>
