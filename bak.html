@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI资源导航大全，收录国内外人工智能工具、大模型、AI绘画、视频、编程、办公及开源项目。">
+    <title>全球人工智能资源导航 - 靠谱客</title>
+    <style>
+        :root {
+            --bg:#0b1020;
+            --panel:#111a2e;
+            --card:#141f35;
+            --card-hover:#1b2a46;
+            --text:#e7edf8;
+            --muted:#8998b2;
+            --primary:#7c8cff;
+            --border:rgba(255,255,255,.075);
+        }
+        *{box-sizing:border-box}
+        body{
+            margin:0;background:var(--bg);color:var(--text);
+            font-family:Arial,"Microsoft YaHei",sans-serif;
+        }
+        a{text-decoration:none;color:inherit}
+        button,input{font:inherit}
+        .layout{display:flex;min-height:100vh}
+        .sidebar{
+            width:230px;background:#0d1629;border-right:1px solid var(--border);
+            position:fixed;top:0;bottom:0;left:0;overflow-y:auto;
+            padding:24px 15px;z-index:10;
+        }
+        .logo{font-size:22px;font-weight:bold;padding:5px 10px 28px}
+        .logo span{color:var(--primary)}
+        .logo small{display:block;font-size:10px;color:var(--muted);letter-spacing:3px;margin-top:6px}
+        .nav-title{font-size:11px;color:#667692;padding:14px 12px 8px}
+        .nav-item{
+            display:flex;align-items:center;gap:11px;padding:11px 12px;
+            border-radius:9px;color:#aab7cd;font-size:14px;cursor:pointer;
+            margin-bottom:3px;transition:.2s;
+        }
+        .nav-item:hover,.nav-item.active{background:#202d49;color:#fff}
+        .nav-item.active{border-left:3px solid var(--primary)}
+        .nav-item .ico{width:20px;text-align:center}
+        .main{margin-left:230px;width:calc(100% - 230px);padding:28px 38px 60px}
+        .topbar{display:flex;justify-content:space-between;align-items:center;gap:15px}
+        .top-label{font-size:13px;color:var(--muted)}
+        .top-right{font-size:12px;color:var(--muted)}
+        .hero{
+            margin-top:30px;padding:40px 35px;border-radius:18px;
+            background:linear-gradient(120deg,#192b51,#20234a 55%,#25204b);
+            border:1px solid rgba(139,151,255,.17);
+            position:relative;overflow:hidden;
+        }
+        .hero:after{
+            content:"AI";position:absolute;right:65px;top:-35px;
+            font-size:190px;font-weight:bold;color:rgba(255,255,255,.035);
+        }
+        .hero h1{font-size:34px;margin:0 0 12px}
+        .hero h1 span{color:#9ba8ff}
+        .hero p{color:#b3bfd5;font-size:14px;line-height:1.8;margin:0 0 25px}
+        .search-wrap{max-width:680px;position:relative;z-index:1}
+        .search{
+            width:100%;height:52px;padding:0 18px 0 48px;
+            border:1px solid rgba(255,255,255,.13);border-radius:10px;
+            background:rgba(8,15,32,.65);color:white;outline:none;
+        }
+        .search:focus{border-color:var(--primary)}
+        .search-icon{position:absolute;left:17px;top:15px;color:#9ca9c5}
+        .stats{display:flex;gap:35px;margin-top:24px}
+        .stat strong{font-size:21px;display:block}
+        .stat span{font-size:12px;color:#9ba8c2}
+        .toolbar{display:flex;justify-content:space-between;align-items:center;margin:32px 0 20px;gap:10px}
+        .section-title{font-size:19px;font-weight:bold}
+        .result-count{font-size:12px;color:var(--muted)}
+        .quick-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:25px}
+        .tag{
+            border:1px solid var(--border);background:#111a2d;color:#aab7cc;
+            border-radius:20px;padding:7px 14px;font-size:12px;cursor:pointer;
+        }
+        .tag:hover,.tag.active{background:#29375e;color:#fff;border-color:#6478ed}
+        .category-section{margin-bottom:35px;scroll-margin-top:20px}
+        .category-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+        .category-head h2{font-size:17px;margin:0}
+        .category-head span{font-size:12px;color:var(--muted)}
+        .cards{
+            display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;
+        }
+        .card{
+            background:var(--card);border:1px solid var(--border);
+            border-radius:12px;padding:17px;min-width:0;transition:.2s;
+            position:relative;
+        }
+        .card:hover{transform:translateY(-3px);background:var(--card-hover);border-color:#5266a5}
+        .card-top{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+        .avatar{
+            width:40px;height:40px;border-radius:10px;display:flex;
+            align-items:center;justify-content:center;font-size:21px;
+            background:#263858;flex-shrink:0;
+        }
+        .card-name{font-size:14px;font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .card-type{font-size:10px;color:var(--muted);margin-top:5px}
+        .card-desc{
+            color:#9eacc3;font-size:12px;line-height:1.65;height:40px;
+            overflow:hidden;margin-bottom:14px;
+        }
+        .card-bottom{display:flex;justify-content:space-between;align-items:center}
+        .visit{font-size:11px;color:#9eacff}
+        .visit:hover{color:white}
+        .favorite{
+            background:none;border:0;color:#6d7b94;font-size:19px;cursor:pointer;
+            padding:0 3px;
+        }
+        .favorite.on{color:#ffc45d}
+        .empty{text-align:center;padding:60px 20px;color:var(--muted);display:none}
+        footer{
+            border-top:1px solid var(--border);padding-top:24px;
+            color:#687994;font-size:12px;text-align:center;line-height:2;
+        }
+        .mobile-menu{display:none}
+        @media(max-width:1200px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+        @media(max-width:850px){
+            .sidebar{transform:translateX(-100%);transition:.25s}
+            .sidebar.open{transform:translateX(0)}
+            .main{margin-left:0;width:100%;padding:20px}
+            .mobile-menu{display:inline-block;background:none;border:0;color:white;font-size:23px;cursor:pointer}
+            .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+            .hero{padding:30px 22px}
+            .hero h1{font-size:27px}
+            .hero:after{right:10px;font-size:130px}
+        }
+        @media(max-width:480px){
+            .cards{grid-template-columns:1fr}
+            .stats{gap:20px}
+            .stat strong{font-size:18px}
+            .top-right{display:none}
+            .main{padding:15px}
+        }
+    </style>
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">✦ AI <span>ATLAS</span><small>GLOBAL AI DIRECTORY</small></div>
+        <div class="nav-title">资源导航</div>
+        <div class="nav-item active" data-category="all"><span class="ico">⌂</span>全部资源</div>
+        <div class="nav-item" data-category="国内AI"><span class="ico">🇨🇳</span>国内 AI</div>
+        <div class="nav-item" data-category="海外AI"><span class="ico">🌐</span>海外 AI</div>
+        <div class="nav-title">AI 应用工具</div>
+        <div class="nav-item" data-category="AI搜索"><span class="ico">🔎</span>AI 搜索研究</div>
+        <div class="nav-item" data-category="AI绘画"><span class="ico">🎨</span>AI 绘画设计</div>
+        <div class="nav-item" data-category="AI视频"><span class="ico">🎬</span>AI 视频</div>
+        <div class="nav-item" data-category="AI音乐"><span class="ico">🎵</span>AI 音乐语音</div>
+        <div class="nav-item" data-category="AI编程"><span class="ico">💻</span>AI 编程开发</div>
+        <div class="nav-item" data-category="AI办公"><span class="ico">📊</span>AI 办公效率</div>
+        <div class="nav-item" data-category="AI智能体"><span class="ico">🤖</span>智能体 Agent</div>
+        <div class="nav-title">开发与学习</div>
+        <div class="nav-item" data-category="开源模型"><span class="ico">🧠</span>开源模型</div>
+        <div class="nav-item" data-category="API平台"><span class="ico">☁️</span>API 与云平台</div>
+        <div class="nav-item" data-category="学习资源"><span class="ico">📚</span>学习与资讯</div>
+        <div class="nav-item" data-category="我的收藏"><span class="ico">⭐</span>我的收藏</div>
+    </aside>
+
+    <main class="main">
+        <div class="topbar">
+            <div class="top-left">
+                <button class="mobile-menu" id="menuBtn">☰</button>
+
+                <nav class="site-nav">
+                    <a href="/" class="site-nav-item">
+                        <span>🤖</span> AI
+                    </a>
+                    <a href="/game.html" class="site-nav-item active">
+                        <span>🎮</span> 游戏
+                    </a>
+
+                    <!--                    <a href="/movie/" class="site-nav-item">-->
+                    <!--                        <span>🎬</span> 影视导航-->
+                    <!--                    </a>-->
+
+                    <!--                    <a href="/music/" class="site-nav-item">-->
+                    <!--                        <span>🎵</span> 音乐导航-->
+                    <!--                    </a>-->
+
+                    <!--                    <a href="/software/" class="site-nav-item">-->
+                    <!--                        <span>💻</span> 软件导航-->
+                    <!--                    </a>-->
+
+                    <!--                    <a href="/resources/" class="site-nav-item">-->
+                    <!--                        <span>🌐</span> 资源导航-->
+                    <!--                    </a>-->
+                </nav>
+            </div>
+
+            <div class="top-right">GAME VAULT · GLOBAL DIRECTORY</div>
+        </div>
+
+        <section class="hero">
+            <h1>探索 <span>AI 世界</span></h1>
+            <p>汇集全球优秀人工智能工具与资源。<br>从大语言模型到 AI 创作，从开发工具到智能体，一站式发现你的下一款效率神器。</p>
+            <div class="search-wrap">
+                <span class="search-icon">⌕</span>
+                <input class="search" id="search" placeholder="搜索 AI 工具、平台或功能，例如：AI绘画、编程..." autocomplete="off">
+            </div>
+            <div class="stats">
+                <div class="stat"><strong id="totalCount">0</strong><span>精选资源</span></div>
+                <div class="stat"><strong>全球</strong><span>覆盖范围</span></div>
+                <div class="stat"><strong>持续</strong><span>更新维护</span></div>
+            </div>
+        </section>
+
+        <div class="toolbar">
+            <div class="section-title" id="pageTitle">精选 AI 资源</div>
+            <div class="result-count" id="resultCount"></div>
+        </div>
+        <div class="quick-tags">
+            <button class="tag active" data-filter="all">全部</button>
+            <button class="tag" data-filter="国内AI">中国国内</button>
+            <button class="tag" data-filter="海外AI">海外平台</button>
+            <button class="tag" data-filter="AI绘画">AI 绘画</button>
+            <button class="tag" data-filter="AI编程">AI 编程</button>
+            <button class="tag" data-filter="AI视频">AI 视频</button>
+            <button class="tag" data-filter="开源模型">开源项目</button>
+        </div>
+
+        <div id="content"></div>
+        <div class="empty" id="empty">没有找到相关资源，试试其他关键词。</div>
+
+        <footer>
+            AI ATLAS · GLOBAL ARTIFICIAL INTELLIGENCE DIRECTORY<br>
+            收集优秀 AI 工具，让人工智能触手可及。<br>
+            <span>本站为资源导航平台，所有产品及商标归其各自所有者。</span>
+        </footer>
+    </main>
+</div>
+
+<script>
+    const resources = [
+        {c:"国内AI",n:"DeepSeek",i:"🔍",t:"国产大模型",d:"深度求索推出的智能对话与推理模型。",u:"https://www.deepseek.com"},
+        {c:"国内AI",n:"通义千问",i:"☁️",t:"阿里巴巴",d:"阿里推出的通用大模型与智能助手。",u:"https://www.qianwen.com"},
+        {c:"国内AI",n:"豆包",i:"🫘",t:"字节跳动",d:"字节跳动旗下 AI 助手，支持多种智能应用。",u:"https://www.doubao.com"},
+        {c:"国内AI",n:"Kimi",i:"🌙",t:"月之暗面",d:"擅长长文本阅读、资料分析和智能对话。",u:"https://www.kimi.com"},
+        {c:"国内AI",n:"文心一言",i:"🧠",t:"百度",d:"百度推出的智能对话与内容创作平台。",u:"https://yiyan.baidu.com"},
+        {c:"国内AI",n:"讯飞星火",i:"✨",t:"科大讯飞",d:"支持文本、语音、知识问答等 AI 能力。",u:"https://xinghuo.xfyun.cn"},
+        {c:"国内AI",n:"智谱清言",i:"💡",t:"智谱 AI",d:"智能对话、内容创作和代码辅助工具。",u:"https://chatglm.cn"},
+        {c:"国内AI",n:"腾讯元宝",i:"🐧",t:"腾讯",d:"腾讯推出的 AI 助手，支持搜索和文件处理。",u:"https://yuanbao.tencent.com"},
+        {c:"国内AI",n:"MiniMax",i:"🌈",t:"国产大模型",d:"提供文本、语音、视频等多模态 AI 能力。",u:"https://www.minimaxi.com"},
+        {c:"国内AI",n:"阶跃星辰",i:"🚀",t:"国产大模型",d:"多模态大模型研发与应用平台。",u:"https://www.stepfun.com"},
+        {c:"国内AI",n:"商汤日日新",i:"👁️",t:"商汤科技",d:"商汤科技的大模型及 AI 应用平台。",u:"https://www.sensetime.com"},
+        {c:"国内AI",n:"可灵 AI",i:"🎞️",t:"快手",d:"AI 视频与图像生成创作平台。",u:"https://klingai.com"},
+
+        {c:"海外AI",n:"ChatGPT",i:"🤖",t:"OpenAI",d:"全球知名 AI 助手，支持对话、分析和创作。",u:"https://chatgpt.com"},
+        {c:"海外AI",n:"Claude",i:"✳️",t:"Anthropic",d:"擅长长文本理解、代码和复杂任务处理。",u:"https://claude.ai"},
+        {c:"海外AI",n:"Gemini",i:"💎",t:"Google",d:"Google 多模态 AI 助手与模型平台。",u:"https://gemini.google.com"},
+        {c:"海外AI",n:"Grok",i:"𝕏",t:"xAI",d:"xAI 推出的智能助手与推理模型。",u:"https://grok.com"},
+        {c:"海外AI",n:"Microsoft Copilot",i:"🪟",t:"Microsoft",d:"微软 AI 助手与办公智能平台。",u:"https://copilot.microsoft.com"},
+        {c:"海外AI",n:"Meta AI",i:"♾️",t:"Meta",d:"Meta 推出的人工智能助手与模型生态。",u:"https://www.meta.ai"},
+        {c:"海外AI",n:"Mistral AI",i:"🌬️",t:"Mistral",d:"欧洲 AI 公司，提供模型与开发服务。",u:"https://mistral.ai"},
+        {c:"海外AI",n:"Perplexity",i:"🔎",t:"AI 搜索",d:"结合网络检索与 AI 回答的搜索引擎。",u:"https://www.perplexity.ai"},
+
+        {c:"AI搜索",n:"Perplexity",i:"🔎",t:"AI 搜索",d:"带有来源引用的智能搜索与研究工具。",u:"https://www.perplexity.ai"},
+        {c:"AI搜索",n:"秘塔 AI 搜索",i:"🧭",t:"国内搜索",d:"面向中文资料的 AI 搜索与总结。",u:"https://metaso.cn"},
+        {c:"AI搜索",n:"天工 AI",i:"🌐",t:"智能搜索",d:"AI 搜索、问答与内容生成平台。",u:"https://www.tiangong.cn"},
+        {c:"AI搜索",n:"You.com",i:"🔍",t:"AI 搜索",d:"AI 搜索与智能研究工具。",u:"https://you.com"},
+        {c:"AI搜索",n:"Elicit",i:"📑",t:"学术研究",d:"帮助研究人员检索和分析学术论文。",u:"https://elicit.com"},
+        {c:"AI搜索",n:"Consensus",i:"🎓",t:"学术搜索",d:"基于科研论文回答研究问题。",u:"https://consensus.app"},
+
+        {c:"AI绘画",n:"Midjourney",i:"🎨",t:"AI 图像生成",d:"知名 AI 绘画工具，擅长艺术风格图像。",u:"https://www.midjourney.com"},
+        {c:"AI绘画",n:"Stable Diffusion",i:"🖼️",t:"开源绘画",d:"开放生态的 AI 图像生成模型。",u:"https://stability.ai"},
+        {c:"AI绘画",n:"即梦 AI",i:"🌸",t:"国内绘画",d:"AI 图片生成与创意设计工具。",u:"https://jimeng.jianying.com"},
+        {c:"AI绘画",n:"Leonardo AI",i:"🦁",t:"创意设计",d:"游戏素材、插画和视觉创作平台。",u:"https://leonardo.ai"},
+        {c:"AI绘画",n:"Ideogram",i:"🔤",t:"文字生成图像",d:"擅长生成带有文字的视觉设计。",u:"https://ideogram.ai"},
+        {c:"AI绘画",n:"Recraft",i:"✏️",t:"设计工具",d:"支持矢量图、图标与品牌视觉设计。",u:"https://www.recraft.ai"},
+        {c:"AI绘画",n:"FLUX",i:"⚡",t:"图像模型",d:"Black Forest Labs 推出的图像生成模型。",u:"https://blackforestlabs.ai"},
+        {c:"AI绘画",n:"Canva AI",i:"🟣",t:"在线设计",d:"集成 AI 能力的在线视觉设计工具。",u:"https://www.canva.com"},
+
+        {c:"AI视频",n:"Sora",i:"🎬",t:"OpenAI",d:"OpenAI 的 AI 视频生成产品。",u:"https://sora.com"},
+        {c:"AI视频",n:"Runway",i:"🎥",t:"视频生成",d:"AI 视频生成、编辑和创意制作平台。",u:"https://runwayml.com"},
+        {c:"AI视频",n:"可灵 AI",i:"🎞️",t:"快手",d:"支持文生视频和图生视频。",u:"https://klingai.com"},
+        {c:"AI视频",n:"Pika",i:"🪄",t:"视频创作",d:"AI 视频生成与视觉效果制作工具。",u:"https://pika.art"},
+        {c:"AI视频",n:"海螺 AI",i:"🌊",t:"MiniMax",d:"AI 视频生成与创作平台。",u:"https://hailuoai.video"},
+        {c:"AI视频",n:"Vidu",i:"🎭",t:"视频生成",d:"AI 视频生成与动态创作工具。",u:"https://www.vidu.com"},
+        {c:"AI视频",n:"HeyGen",i:"👤",t:"数字人",d:"AI 数字人、视频翻译与口播制作。",u:"https://www.heygen.com"},
+        {c:"AI视频",n:"Synthesia",i:"🗣️",t:"数字人",d:"AI 虚拟人视频与企业培训内容制作。",u:"https://www.synthesia.io"},
+
+        {c:"AI音乐",n:"Suno",i:"🎵",t:"AI 音乐",d:"通过文字描述生成完整歌曲。",u:"https://suno.com"},
+        {c:"AI音乐",n:"Udio",i:"🎧",t:"AI 音乐",d:"AI 歌曲创作与音乐生成平台。",u:"https://www.udio.com"},
+        {c:"AI音乐",n:"ElevenLabs",i:"🎙️",t:"AI 语音",d:"高质量 AI 配音、语音合成与声音克隆。",u:"https://elevenlabs.io"},
+        {c:"AI音乐",n:"Fish Audio",i:"🐟",t:"AI 语音",d:"语音合成和声音克隆平台。",u:"https://fish.audio"},
+        {c:"AI音乐",n:"讯飞配音",i:"🔊",t:"中文配音",d:"中文语音合成和配音服务。",u:"https://peiyin.xunfei.cn"},
+        {c:"AI音乐",n:"Adobe Podcast",i:"🎚️",t:"音频处理",d:"AI 音频增强与录音处理工具。",u:"https://podcast.adobe.com"},
+
+        {c:"AI编程",n:"Cursor",i:"⌨️",t:"AI IDE",d:"集成 AI 能力的代码编辑器。",u:"https://cursor.com"},
+        {c:"AI编程",n:"GitHub Copilot",i:"🐙",t:"代码助手",d:"代码补全、解释与智能编程助手。",u:"https://github.com/features/copilot"},
+        {c:"AI编程",n:"Windsurf",i:"🏄",t:"AI IDE",d:"AI 驱动的智能开发环境。",u:"https://windsurf.com"},
+        {c:"AI编程",n:"Claude Code",i:"🧑‍💻",t:"终端编程",d:"Claude 的智能体式代码开发工具。",u:"https://www.anthropic.com/claude-code"},
+        {c:"AI编程",n:"通义灵码",i:"💻",t:"国产编程",d:"阿里云推出的 AI 编程辅助工具。",u:"https://lingma.aliyun.com"},
+        {c:"AI编程",n:"Codeium",i:"⚙️",t:"代码助手",d:"AI 代码补全与开发辅助工具。",u:"https://codeium.com"},
+        {c:"AI编程",n:"Replit",i:"🌐",t:"在线开发",d:"在线 IDE 与 AI 应用开发平台。",u:"https://replit.com"},
+        {c:"AI编程",n:"v0",i:"🧩",t:"界面生成",d:"通过自然语言生成网页界面。",u:"https://v0.app"},
+        {c:"AI编程",n:"Bolt",i:"⚡",t:"AI 开发",d:"在浏览器中快速构建全栈应用。",u:"https://bolt.new"},
+        {c:"AI编程",n:"Lovable",i:"💗",t:"AI 建站",d:"通过自然语言构建网站和应用。",u:"https://lovable.dev"},
+
+        {c:"AI办公",n:"Notion AI",i:"📒",t:"知识管理",d:"笔记、文档与团队知识库 AI 助手。",u:"https://www.notion.com"},
+        {c:"AI办公",n:"Gamma",i:"📊",t:"PPT 制作",d:"通过文字快速生成演示文稿。",u:"https://gamma.app"},
+        {c:"AI办公",n:"WPS AI",i:"📄",t:"办公助手",d:"WPS 集成的智能文档与办公能力。",u:"https://ai.wps.cn"},
+        {c:"AI办公",n:"飞书智能伙伴",i:"🪽",t:"协同办公",d:"飞书文档与企业协作 AI 能力。",u:"https://www.feishu.cn"},
+        {c:"AI办公",n:"Canva",i:"🎨",t:"在线设计",d:"在线设计、演示文稿与 AI 创作。",u:"https://www.canva.com"},
+        {c:"AI办公",n:"Napkin AI",i:"📝",t:"图表生成",d:"将文字内容转化为可视化图表。",u:"https://www.napkin.ai"},
+        {c:"AI办公",n:"DeepL",i:"🌍",t:"智能翻译",d:"多语言翻译与写作辅助工具。",u:"https://www.deepl.com"},
+
+        {c:"AI智能体",n:"Dify",i:"🔗",t:"Agent 平台",d:"开源 LLM 应用开发与工作流平台。",u:"https://dify.ai"},
+        {c:"AI智能体",n:"Coze 扣子",i:"🤖",t:"智能体搭建",d:"通过可视化方式创建 AI 智能体。",u:"https://www.coze.cn"},
+        {c:"AI智能体",n:"n8n",i:"🔄",t:"自动化工作流",d:"连接应用、API 与 AI 的自动化平台。",u:"https://n8n.io"},
+        {c:"AI智能体",n:"Flowise",i:"🧩",t:"流程编排",d:"可视化构建 LLM 应用与智能体。",u:"https://flowiseai.com"},
+        {c:"AI智能体",n:"LangChain",i:"🦜",t:"开发框架",d:"构建 LLM 应用和 Agent 的开发框架。",u:"https://www.langchain.com"},
+        {c:"AI智能体",n:"OpenClaw",i:"🦞",t:"个人智能体",d:"开源个人 AI 助手与自动化项目。",u:"https://openclaw.ai"},
+        {c:"AI智能体",n:"Manus",i:"🧑‍🚀",t:"通用智能体",d:"面向复杂任务的通用 AI Agent。",u:"https://manus.im"},
+
+        {c:"开源模型",n:"Hugging Face",i:"🤗",t:"模型社区",d:"全球开源模型、数据集和 AI 应用社区。",u:"https://huggingface.co"},
+        {c:"开源模型",n:"ModelScope",i:"🌏",t:"魔搭社区",d:"国内开源模型与数据集社区。",u:"https://modelscope.cn"},
+        {c:"开源模型",n:"Ollama",i:"🦙",t:"本地模型",d:"在个人电脑上运行本地大语言模型。",u:"https://ollama.com"},
+        {c:"开源模型",n:"LM Studio",i:"🖥️",t:"本地 AI",d:"本地下载、管理和运行大语言模型。",u:"https://lmstudio.ai"},
+        {c:"开源模型",n:"GitHub",i:"🐙",t:"开源代码",d:"全球开源 AI 项目与代码托管平台。",u:"https://github.com"},
+        {c:"开源模型",n:"Ollama Library",i:"📦",t:"模型库",d:"查看和获取可本地运行的模型。",u:"https://ollama.com/library"},
+        {c:"开源模型",n:"Open WebUI",i:"💬",t:"本地界面",d:"本地大模型的开源 Web 操作界面。",u:"https://openwebui.com"},
+        {c:"开源模型",n:"llama.cpp",i:"🦙",t:"模型推理",d:"高效运行本地大语言模型的项目。",u:"https://github.com/ggml-org/llama.cpp"},
+
+        {c:"API平台",n:"OpenAI API",i:"🔌",t:"模型 API",d:"OpenAI 模型 API 与开发者服务。",u:"https://platform.openai.com"},
+        {c:"API平台",n:"阿里云百炼",i:"☁️",t:"国内 API",d:"模型调用、应用开发与 AI 服务平台。",u:"https://bailian.console.aliyun.com"},
+        {c:"API平台",n:"火山方舟",i:"🌋",t:"模型 API",d:"字节跳动模型服务与推理平台。",u:"https://console.volcengine.com/ark"},
+        {c:"API平台",n:"硅基流动",i:"⚡",t:"模型 API",d:"多种开源与商业模型推理服务。",u:"https://siliconflow.cn"},
+        {c:"API平台",n:"Together AI",i:"🔗",t:"模型 API",d:"开源模型推理与部署服务。",u:"https://www.together.ai"},
+        {c:"API平台",n:"Groq",i:"🚀",t:"高速推理",d:"提供高速大模型推理 API。",u:"https://groq.com"},
+        {c:"API平台",n:"OpenRouter",i:"🌐",t:"统一接口",d:"通过统一 API 接入多家模型。",u:"https://openrouter.ai"},
+        {c:"API平台",n:"Cloudflare AI",i:"☁️",t:"边缘 AI",d:"边缘网络上的 AI 模型与开发服务。",u:"https://developers.cloudflare.com/workers-ai/"},
+
+        {c:"学习资源",n:"Learn Prompting",i:"📖",t:"提示词学习",d:"系统学习提示词设计与应用。",u:"https://learnprompting.org"},
+        {c:"学习资源",n:"DeepLearning.AI",i:"🎓",t:"AI 课程",d:"机器学习、深度学习与生成式 AI 课程。",u:"https://www.deeplearning.ai"},
+        {c:"学习资源",n:"Papers with Code",i:"📑",t:"论文与代码",d:"AI 研究论文及对应开源实现。",u:"https://paperswithcode.com"},
+        {c:"学习资源",n:"arXiv",i:"📚",t:"学术论文",d:"人工智能与计算机科学预印本论文。",u:"https://arxiv.org"},
+        {c:"学习资源",n:"机器之心",i:"🧠",t:"AI 资讯",d:"人工智能技术、研究和行业资讯。",u:"https://www.jiqizhixin.com"},
+        {c:"学习资源",n:"量子位",i:"⚛️",t:"AI 资讯",d:"人工智能产业与技术动态。",u:"https://www.qbitai.com"},
+        {c:"学习资源",n:"AI News",i:"📰",t:"海外资讯",d:"人工智能行业新闻与研究动态。",u:"https://www.artificialintelligence-news.com"}
+    ];
+
+    const categories = [
+        "国内AI","海外AI","AI搜索","AI绘画","AI视频","AI音乐",
+        "AI编程","AI办公","AI智能体","开源模型","API平台","学习资源"
+    ];
+
+    let currentCategory="all";
+    let keyword="";
+    let favorites=JSON.parse(localStorage.getItem("aiAtlasFavorites")||"[]");
+
+    const content=document.getElementById("content");
+    const empty=document.getElementById("empty");
+
+    function render(){
+        let data=resources.filter(x=>{
+            let matchCategory=currentCategory==="all"||
+                (currentCategory==="我的收藏"?favorites.includes(x.n):x.c===currentCategory);
+            let text=(x.n+x.t+x.d+x.c).toLowerCase();
+            return matchCategory&&text.includes(keyword.toLowerCase());
+        });
+
+        document.getElementById("totalCount").textContent=resources.length;
+        document.getElementById("resultCount").textContent="找到 "+data.length+" 个资源";
+        document.getElementById("pageTitle").textContent=
+            currentCategory==="all"?"精选 AI 资源":currentCategory;
+
+        content.innerHTML="";
+        empty.style.display=data.length?"none":"block";
+
+        let groups=currentCategory==="all"||currentCategory==="我的收藏"
+            ?categories.filter(c=>data.some(x=>x.c===c))
+            :[currentCategory];
+
+        groups.forEach(c=>{
+            let items=data.filter(x=>x.c===c);
+            if(!items.length)return;
+
+            let section=document.createElement("section");
+            section.className="category-section";
+
+            let head=document.createElement("div");
+            head.className="category-head";
+            let title=document.createElement("h2");
+            title.textContent="✦ "+c;
+            let count=document.createElement("span");
+            count.textContent=items.length+" 个资源";
+            head.append(title,count);
+
+            let cards=document.createElement("div");
+            cards.className="cards";
+
+            items.forEach(item=>{
+                let card=document.createElement("article");
+                card.className="card";
+
+                let top=document.createElement("div");
+                top.className="card-top";
+                let avatar=document.createElement("div");
+                avatar.className="avatar";
+                avatar.textContent=item.i;
+
+                let info=document.createElement("div");
+                info.style.minWidth="0";
+                let name=document.createElement("div");
+                name.className="card-name";
+                name.textContent=item.n;
+                let type=document.createElement("div");
+                type.className="card-type";
+                type.textContent=item.t;
+                info.append(name,type);
+                top.append(avatar,info);
+
+                let desc=document.createElement("div");
+                desc.className="card-desc";
+                desc.textContent=item.d;
+
+                let bottom=document.createElement("div");
+                bottom.className="card-bottom";
+
+                let link=document.createElement("a");
+                link.className="visit";
+                link.href=item.u;
+                link.target="_blank";
+                link.rel="noopener noreferrer";
+                link.textContent="访问官网 ↗";
+
+                let fav=document.createElement("button");
+                fav.className="favorite"+(favorites.includes(item.n)?" on":"");
+                fav.textContent=favorites.includes(item.n)?"★":"☆";
+                fav.title="收藏";
+                fav.onclick=()=>{
+                    if(favorites.includes(item.n)){
+                        favorites=favorites.filter(n=>n!==item.n);
+                    }else{
+                        favorites.push(item.n);
+                    }
+                    localStorage.setItem("aiAtlasFavorites",JSON.stringify(favorites));
+                    render();
+                };
+
+                bottom.append(link,fav);
+                card.append(top,desc,bottom);
+                cards.append(card);
+            });
+
+            section.append(head,cards);
+            content.append(section);
+        });
+    }
+
+    function setCategory(category){
+        currentCategory=category;
+        document.querySelectorAll(".nav-item").forEach(el=>{
+            el.classList.toggle("active",el.dataset.category===category);
+        });
+        document.querySelectorAll(".tag").forEach(el=>{
+            el.classList.toggle("active",el.dataset.filter===category);
+        });
+        render();
+        document.getElementById("sidebar").classList.remove("open");
+    }
+
+    document.querySelectorAll(".nav-item").forEach(el=>{
+        el.addEventListener("click",()=>setCategory(el.dataset.category));
+    });
+    document.querySelectorAll(".tag").forEach(el=>{
+        el.addEventListener("click",()=>setCategory(el.dataset.filter));
+    });
+    document.getElementById("search").addEventListener("input",e=>{
+        keyword=e.target.value.trim();
+        render();
+    });
+    document.getElementById("menuBtn").addEventListener("click",()=>{
+        document.getElementById("sidebar").classList.toggle("open");
+    });
+
+    render();
+</script>
+</body>
+</html>
